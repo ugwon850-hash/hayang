@@ -612,10 +612,12 @@
     const STORAGE_KEY = "hayang_catholic_sunday_school_v3";
     const ADMIN_PIN = "1928";
 
-    const SUPABASE_REST_BASE = "https://rtndzrkfkncjqfnwfglj.supabase.co/rest/v1";
-    const SUPABASE_API_KEY = "sb_publishable_wvgD_MaBhnvN_HjOBG13Zw_HutVrdwg";
+    const SUPABASE_URL = "https://rtndzrkfkncjqfnwfglj.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wvgD_MaBhnvN_HjOBG13Zw_HutVrdwg";
     const SUPABASE_TABLE = "hayang_app_state";
     const SUPABASE_ROW_ID = "main";
+
+    const supabaseClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const manifestObj = {
       name: "하양성당 주일학교",
