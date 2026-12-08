@@ -872,8 +872,25 @@
           return null;
         }
       },
-      async pushSharedState(stateObj) {
+      async pushSharedState(localState) {
         try {
+          const remote = await this.fetchSharedState();
+          const base = remote || localState;
+          const myLocalRecord = (localState.students || []).find((s) => s.id === DEVICE_ID);
+          const otherRemoteStudents = (base.students || []).filter((s) => s.id !== DEVICE_ID);
+          const mergedStudents = myLocalRecord
+            ? [...otherRemoteStudents, myLocalRecord]
+            : otherRemoteStudents;
+
+          const mergedPayload = {
+            ...base,
+            adminConfig: localState.adminConfig,
+            backgroundPhoto: localState.backgroundPhoto,
+            missions: localState.missions,
+            wardrobeItems: localState.wardrobeItems,
+            students: mergedStudents
+          };
+
           const url = `${SUPABASE_REST_BASE}/${SUPABASE_TABLE}?on_conflict=id`;
           await fetch(url, {
             method: "POST",
@@ -881,7 +898,7 @@
             body: JSON.stringify([
               {
                 id: SUPABASE_ROW_ID,
-                payload: stateObj,
+                payload: mergedPayload,
                 updated_at: new Date().toISOString()
               }
             ])
