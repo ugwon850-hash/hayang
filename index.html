@@ -160,6 +160,17 @@
       height: 100%;
       overflow: hidden;
       touch-action: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .sanctuary-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 20, 10, 0.16);
+      pointer-events: none;
+      z-index: 1;
     }
 
     .sanctuary-bg-svg {
@@ -283,6 +294,20 @@
       border: none;
       cursor: pointer;
       z-index: 7;
+    }
+
+    .empty-sanctuary-banner {
+      position: absolute;
+      bottom: 24px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 249, 236, 0.95);
     }
 
     .sub-top-bar {
@@ -537,7 +562,8 @@
       font-size: 11px;
       color: var(--ink-soft);
       padding: 8px 0 4px;
-      opacity: 0.75;
+      opacity: 0.85;
+      cursor: pointer;
     }
 
     .modal-backdrop {
@@ -580,25 +606,10 @@
   <script type="module">
     import React, { useState, useEffect, useRef } from "https://esm.sh/react@18.3.1";
     import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
     const h = React.createElement;
-    const STORAGE_KEY = "hayang_catholic_sunday_school_v1";
+    const STORAGE_KEY = "hayang_catholic_sunday_school_v2";
     const ADMIN_PIN = "1928";
-
-    // =========================================================================
-    // [Supabase 연결 설정]
-    // 1) SUPABASE_URL: "https://여기에-프로젝트-아이디.supabase.co"
-    // 2) SUPABASE_PUBLISHABLE_KEY: Publishable key 입력 완료
-    // =========================================================================
-    const SUPABASE_URL = "https://vihaalmbiagxvelesutc.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Jcbr-knP36XiYzYWL61VRQ_ZW8503ME+";
-    const SUPABASE_ROW_ID = "hayang_main_room";
-
-    const supabase =
-      SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
-        ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-        : null;
 
     const manifestObj = {
       name: "하양성당 주일학교",
@@ -751,81 +762,23 @@
 
     const COLOR_PALETTE = ["#e8d8b5", "#5c80bc", "#c95b48", "#4e8c67", "#8d63a8", "#3b2618", "#f0b441"];
 
+    // 성전 초기에는 아무도 없는 상태로 시작하며, 기본 개인정보 입력이 우선됨
     const INITIAL_STUDENTS = [
       {
         id: "me",
         isCurrentUser: true,
-        name: "권우현",
-        baptismalName: "요한",
-        feastDay: "12월 27일",
-        role: "학생",
-        attended: true,
-        online: true,
-        graceCount: 2,
-        coins: 11,
-        completedMissions: ["m1"],
-        pos: { x: 50, y: 74 },
-        sacraments: { baptism: true, confession: true, eucharist: true, confirmation: false }
-      },
-      {
-        id: "f1",
-        isCurrentUser: false,
-        name: "김서영",
-        baptismalName: "베르타",
-        feastDay: "7월 4일",
-        role: "학생",
-        attended: true,
-        online: true,
-        graceCount: 3,
-        coins: 25,
-        completedMissions: ["m1", "m3"],
-        pos: { x: 25, y: 66 },
-        sacraments: { baptism: true, confession: true, eucharist: true, confirmation: false }
-      },
-      {
-        id: "f2",
-        isCurrentUser: false,
-        name: "박도윤",
-        baptismalName: "요셉",
-        feastDay: "3월 19일",
-        role: "학생",
-        attended: true,
-        online: true,
-        graceCount: 2,
-        coins: 20,
-        completedMissions: ["m1", "m2"],
-        pos: { x: 75, y: 65 },
-        sacraments: { baptism: true, confession: true, eucharist: false, confirmation: false }
-      },
-      {
-        id: "f3",
-        isCurrentUser: false,
-        name: "이수진",
-        baptismalName: "클라라",
-        feastDay: "8월 11일",
-        role: "교사",
-        attended: true,
-        online: false,
-        graceCount: 5,
-        coins: 40,
-        completedMissions: ["m1", "m2", "m3"],
-        pos: { x: 64, y: 56 },
-        sacraments: { baptism: true, confession: true, eucharist: true, confirmation: true }
-      },
-      {
-        id: "f4",
-        isCurrentUser: false,
-        name: "최지호",
-        baptismalName: "미카엘",
-        feastDay: "9월 29일",
+        profileCompleted: false,
+        name: "",
+        baptismalName: "",
+        feastDay: "",
         role: "학생",
         attended: false,
-        online: false,
-        graceCount: 1,
-        coins: 10,
+        online: true,
+        graceCount: 0,
+        coins: 15,
         completedMissions: [],
-        pos: { x: 40, y: 80 },
-        sacraments: { baptism: true, confession: false, eucharist: false, confirmation: false }
+        pos: { x: 50, y: 74 },
+        sacraments: { baptism: false, confession: false, eucharist: false, confirmation: false }
       }
     ];
 
@@ -833,6 +786,7 @@
 
     const DEFAULT_STATE = {
       parishName: "하양성당 주일학교",
+      backgroundPhoto: "",
       adminConfig: {
         autoLiturgy: true,
         selectedSundayDate: autoInitialLiturgy.sundayDate,
@@ -867,60 +821,42 @@
       ]
     };
 
-    function normalizeState(parsed) {
-      const mergedAdmin = { ...DEFAULT_STATE.adminConfig, ...(parsed?.adminConfig || {}) };
-      if (mergedAdmin.autoLiturgy) {
-        const latest = getAutoSundayLiturgy();
-        Object.assign(mergedAdmin, {
-          selectedSundayDate: latest.sundayDate,
-          theme: latest.theme,
-          dateLabel: latest.dateLabel,
-          season: latest.season,
-          note: latest.note,
-          firstReading: latest.firstReading,
-          gospel: latest.gospel,
-          songs: latest.songs
-        });
-      }
-      return {
-        ...DEFAULT_STATE,
-        ...(parsed || {}),
-        adminConfig: mergedAdmin
-      };
-    }
-
     const DataStore = {
-      loadLocal() {
+      load() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return DEFAULT_STATE;
-          return normalizeState(JSON.parse(raw));
+          const parsed = JSON.parse(raw);
+          const mergedAdmin = { ...DEFAULT_STATE.adminConfig, ...(parsed.adminConfig || {}) };
+          if (mergedAdmin.autoLiturgy) {
+            const latest = getAutoSundayLiturgy();
+            Object.assign(mergedAdmin, {
+              selectedSundayDate: latest.sundayDate,
+              theme: latest.theme,
+              dateLabel: latest.dateLabel,
+              season: latest.season,
+              note: latest.note,
+              firstReading: latest.firstReading,
+              gospel: latest.gospel,
+              songs: latest.songs
+            });
+          }
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            students: Array.isArray(parsed.students) && parsed.students.length ? parsed.students : DEFAULT_STATE.students,
+            adminConfig: mergedAdmin
+          };
         } catch {
           return DEFAULT_STATE;
         }
       },
-      saveLocal(state) {
+      save(state) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch {
-          // 무시
+          // 용량 초과 시 무시
         }
-      },
-      async fetchCloud() {
-        if (!supabase) return null;
-        const { data, error } = await supabase
-          .from("hayang_state")
-          .select("data")
-          .eq("id", SUPABASE_ROW_ID)
-          .maybeSingle();
-        if (error || !data || !data.data) return null;
-        return normalizeState(data.data);
-      },
-      async saveCloud(state) {
-        if (!supabase) return;
-        await supabase
-          .from("hayang_state")
-          .upsert({ id: SUPABASE_ROW_ID, data: state, updated_at: new Date().toISOString() }, { onConflict: "id" });
       }
     };
 
@@ -1143,7 +1079,7 @@
     }
 
     function App() {
-      const [state, setState] = useState(() => DataStore.loadLocal());
+      const [state, setState] = useState(() => DataStore.load());
       const [tab, setTab] = useState("sanctuary");
       const [showLoading, setShowLoading] = useState(true);
       const [modal, setModal] = useState(null);
@@ -1153,12 +1089,21 @@
       const [verseRef, setVerseRef] = useState("");
       const [verseText, setVerseText] = useState("");
 
+      // 기본 개인정보 입력 우선 모달
+      const [showOnboarding, setShowOnboarding] = useState(false);
+      const [draftName, setDraftName] = useState(() => DataStore.load().students[0]?.name || "");
+      const [draftBaptismal, setDraftBaptismal] = useState(() => DataStore.load().students[0]?.baptismalName || "");
+      const [draftFeast, setDraftFeast] = useState(() => DataStore.load().students[0]?.feastDay || "");
+      const [draftRole, setDraftRole] = useState(() => DataStore.load().students[0]?.role || "학생");
+
+      // 관리자 진입(버전 문구 5번 연속 터치 -> PIN 1928)
       const [secretTapCount, setSecretTapCount] = useState(0);
       const [showPinPrompt, setShowPinPrompt] = useState(false);
       const [pinInput, setPinInput] = useState("");
       const [adminUnlocked, setAdminUnlocked] = useState(false);
       const [selectedStudentId, setSelectedStudentId] = useState("me");
 
+      // 관리자 입력 상태
       const [newMissionTitle, setNewMissionTitle] = useState("");
       const [newMissionGrace, setNewMissionGrace] = useState(1);
       const [newMissionCoins, setNewMissionCoins] = useState(10);
@@ -1166,67 +1111,59 @@
       const [newItemSlot, setNewItemSlot] = useState("top");
       const [newItemStyle, setNewItemStyle] = useState("hoodie");
       const [newItemPrice, setNewItemPrice] = useState(20);
-      const [songsText, setSongsText] = useState(() => DataStore.loadLocal().adminConfig.songs.join("\n"));
+      const [bgUrlInput, setBgUrlInput] = useState(() => DataStore.load().backgroundPhoto || "");
+      const [songsText, setSongsText] = useState(() => DataStore.load().adminConfig.songs.join("\n"));
 
       const longPressTimer = useRef(null);
       const stageRef = useRef(null);
-      const skipNextCloudPush = useRef(false);
 
       useEffect(() => {
-        if (!supabase) return;
-        let active = true;
-
-        DataStore.fetchCloud().then((cloudState) => {
-          if (!active || !cloudState) return;
-          skipNextCloudPush.current = true;
-          setState(cloudState);
-          setSongsText(cloudState.adminConfig.songs.join("\n"));
-          DataStore.saveLocal(cloudState);
-        });
-
-        const channel = supabase
-          .channel("hayang_room_sync")
-          .on(
-            "postgres_changes",
-            { event: "*", schema: "public", table: "hayang_state", filter: `id=eq.${SUPABASE_ROW_ID}` },
-            (payload) => {
-              const incoming = payload?.new?.data;
-              if (!active || !incoming) return;
-              const normalized = normalizeState(incoming);
-              skipNextCloudPush.current = true;
-              setState(normalized);
-              setSongsText(normalized.adminConfig.songs.join("\n"));
-              DataStore.saveLocal(normalized);
-            }
-          )
-          .subscribe();
-
-        return () => {
-          active = false;
-          supabase.removeChannel(channel);
-        };
-      }, []);
-
-      useEffect(() => {
-        DataStore.saveLocal(state);
-        if (!supabase) return;
-        if (skipNextCloudPush.current) {
-          skipNextCloudPush.current = false;
-          return;
-        }
-        DataStore.saveCloud(state);
+        DataStore.save(state);
       }, [state]);
 
       useEffect(() => {
-        const t = setTimeout(() => setShowLoading(false), 1100);
+        const t = setTimeout(() => {
+          setShowLoading(false);
+          const me = state.students.find((s) => s.isCurrentUser) || state.students[0];
+          if (!me.profileCompleted && !me.name) {
+            setShowOnboarding(true);
+          }
+        }, 900);
         return () => clearTimeout(t);
       }, []);
 
       const currentUser = state.students.find((s) => s.isCurrentUser) || state.students[0];
       const otherFriends = state.students.filter((s) => !s.isCurrentUser);
+      const hasEnteredSanctuary = !!(currentUser.profileCompleted || currentUser.name.trim());
+
+      const saveInitialProfile = (e) => {
+        e.preventDefault();
+        if (!draftName.trim()) {
+          alert("이름을 입력해 주세요.");
+          return;
+        }
+        setState((prev) => ({
+          ...prev,
+          students: prev.students.map((st) =>
+            st.id === currentUser.id
+              ? {
+                  ...st,
+                  name: draftName.trim(),
+                  baptismalName: draftBaptismal.trim() || "세례명 미입력",
+                  feastDay: draftFeast.trim() || "축일 미입력",
+                  role: draftRole,
+                  profileCompleted: true,
+                  attended: true
+                }
+              : st
+          )
+        }));
+        setShowOnboarding(false);
+        setTab("sanctuary");
+      };
 
       const moveCharacterToClientPoint = (clientX, clientY) => {
-        if (!stageRef.current) return;
+        if (!stageRef.current || !hasEnteredSanctuary) return;
         const rect = stageRef.current.getBoundingClientRect();
         const relX = ((clientX - rect.left) / rect.width) * 100;
         const relY = ((clientY - rect.top) / rect.height) * 100;
@@ -1245,7 +1182,8 @@
           e.target.closest(".char-entity") ||
           e.target.closest(".cross-hitbox") ||
           e.target.closest(".liturgy-plaque") ||
-          e.target.closest(".sanctuary-hud")
+          e.target.closest(".sanctuary-hud") ||
+          e.target.closest(".empty-sanctuary-banner")
         ) {
           return;
         }
@@ -1327,7 +1265,9 @@
         setState((prev) => ({
           ...prev,
           students: prev.students.map((st) =>
-            st.id === currentUser.id ? { ...st, [field]: value } : st
+            st.id === currentUser.id
+              ? { ...st, [field]: value, profileCompleted: true }
+              : st
           )
         }));
       };
@@ -1369,6 +1309,7 @@
         }));
       };
 
+      // 숨겨진 관리자 오픈 트리거 (5회 연속 탭)
       const handleSecretFooterTap = () => {
         if (adminUnlocked) return;
         const next = secretTapCount + 1;
@@ -1387,10 +1328,33 @@
           setShowPinPrompt(false);
           setPinInput("");
           setSongsText(state.adminConfig.songs.join("\n"));
+          setBgUrlInput(state.backgroundPhoto || "");
         } else {
           setPinInput("");
           alert("관리자 비밀번호가 일치하지 않습니다.");
         }
+      };
+
+      const handlePhotoFileChange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          setBgUrlInput(dataUrl);
+          setState((prev) => ({ ...prev, backgroundPhoto: dataUrl }));
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const applyPhotoUrl = () => {
+        setState((prev) => ({ ...prev, backgroundPhoto: bgUrlInput.trim() }));
+        alert("배경화면이 적용되었습니다.");
+      };
+
+      const clearPhotoBackground = () => {
+        setBgUrlInput("");
+        setState((prev) => ({ ...prev, backgroundPhoto: "" }));
       };
 
       const handleSelectSundayPreset = (sundayDate) => {
@@ -1488,6 +1452,7 @@
         localStorage.removeItem(STORAGE_KEY);
         setState(DEFAULT_STATE);
         setSongsText(DEFAULT_STATE.adminConfig.songs.join("\n"));
+        setBgUrlInput("");
       };
 
       const onlineCount = otherFriends.filter((f) => f.online).length;
@@ -1514,11 +1479,11 @@
               h("div", { className: "loading-parish" }, "⛪ 하양성당 주일학교"),
               h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 76 }),
               h("h1", null, "성전을 준비하고 있어요"),
-              h("p", null, "캐릭터와 옷을 불러오고 있어요.\n잠시만 기다려 주세요."),
+              h("p", null, "성전과 개인정보 설정을\n불러오고 있어요."),
               h(
                 "button",
                 { className: "pixel-btn primary", onClick: () => setShowLoading(false) },
-                "성전 입장하기"
+                "시작하기"
               )
             )
           ),
@@ -1545,12 +1510,17 @@
               {
                 ref: stageRef,
                 className: "sanctuary-stage",
+                style: state.backgroundPhoto
+                  ? { backgroundImage: `url("${state.backgroundPhoto}")` }
+                  : undefined,
                 onMouseDown: handleStagePointerDown,
                 onMouseUp: handleStagePointerUp,
                 onTouchStart: handleStagePointerDown,
                 onTouchEnd: handleStagePointerUp
               },
-              h(SanctuaryBackgroundSVG, { theme: liturgy.theme }),
+              state.backgroundPhoto
+                ? h("div", { className: "sanctuary-photo-overlay" })
+                : h(SanctuaryBackgroundSVG, { theme: liturgy.theme }),
 
               h(
                 "div",
@@ -1604,36 +1574,43 @@
                 onClick: () => setModal({ type: "liturgy" })
               }),
 
-              otherFriends.map((friend) =>
-                h(
-                  "div",
-                  {
-                    key: friend.id,
-                    className: "char-entity",
-                    style: { left: friend.pos.x + "%", top: friend.pos.y + "%" },
-                    onClick: (e) => {
-                      e.stopPropagation();
-                      setModal({ type: "friendDetail", data: friend });
-                    }
-                  },
-                  h(PixelAvatar, {
-                    equipped: { hair: "hair_short", top: "top_hoodie", bottom: "bottom_pants", prop: "prop_none" },
-                    colors: { hair: "#e8dfd5", top: "#c7d3df", bottom: "#5c6978", prop: "#d4961d" },
-                    size: 56
-                  }),
-                  h("div", { className: "char-nametag" }, `${friend.name} ${friend.baptismalName}`)
-                )
-              ),
-
-              h(
-                "div",
-                {
-                  className: "char-entity",
-                  style: { left: currentUser.pos.x + "%", top: currentUser.pos.y + "%" }
-                },
-                h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 60 }),
-                h("div", { className: "char-nametag" }, `${currentUser.name} ${currentUser.baptismalName}`)
-              )
+              hasEnteredSanctuary
+                ? h(
+                    "div",
+                    {
+                      className: "char-entity",
+                      style: { left: currentUser.pos.x + "%", top: currentUser.pos.y + "%" }
+                    },
+                    h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 60 }),
+                    h(
+                      "div",
+                      { className: "char-nametag" },
+                      `${currentUser.name} ${currentUser.baptismalName || ""}`.trim()
+                    )
+                  )
+                : h(
+                    "div",
+                    { className: "empty-sanctuary-banner pixel-box" },
+                    h(
+                      "div",
+                      null,
+                      h("div", { style: { fontWeight: 900, fontSize: 13 } }, "현재 성전이 비어 있어요"),
+                      h(
+                        "div",
+                        { style: { fontSize: 11.5, color: "var(--ink-soft)" } },
+                        "기본 개인정보를 먼저 입력해 주세요."
+                      )
+                    ),
+                    h(
+                      "button",
+                      {
+                        type: "button",
+                        className: "pixel-btn primary",
+                        onClick: () => setShowOnboarding(true)
+                      },
+                      "정보 입력"
+                    )
+                  )
             ),
 
           tab === "missions" &&
@@ -1721,8 +1698,8 @@
                           h(
                             "div",
                             null,
-                            h("div", { style: { fontWeight: 800 } }, `${f.name} (${f.baptismalName})`),
-                            h("div", { style: { fontSize: 12, color: "var(--ink-soft)" } }, `${f.role} · 축일 ${f.feastDay}`)
+                            h("div", { style: { fontWeight: 800 } }, `${f.name || "이름 미입력"} (${f.baptismalName || "-"})`),
+                            h("div", { style: { fontSize: 12, color: "var(--ink-soft)" } }, `${f.role} · 축일 ${f.feastDay || "-"}`)
                           ),
                           h(
                             "span",
@@ -1830,18 +1807,18 @@
                   h(
                     "div",
                     { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" } },
-                    h("strong", { style: { fontSize: 16 } }, currentUser.name),
+                    h("strong", { style: { fontSize: 16 } }, currentUser.name || "기본정보 입력 필요"),
                     h("span", { className: "badge done" }, currentUser.role)
                   ),
                   h(
                     "div",
                     { style: { fontSize: 13, marginTop: 3 } },
-                    `세례명: ${currentUser.baptismalName} · 축일: ${currentUser.feastDay}`
+                    `세례명: ${currentUser.baptismalName || "-"} · 축일: ${currentUser.feastDay || "-"}`
                   ),
                   h(
                     "div",
                     { style: { fontSize: 11.5, color: "var(--brick-dark)", fontWeight: 700, marginTop: 2 } },
-                    `소속: 하양성당 주일학교 · ${supabase ? "실시간 DB 연결됨" : "로컬 저장 모드"}`
+                    "소속: 하양성당 주일학교"
                   )
                 )
               ),
@@ -1849,7 +1826,7 @@
               h(
                 "div",
                 { className: "pixel-box", style: { padding: 12 } },
-                h("div", { className: "section-title" }, "내 정보 수정"),
+                h("div", { className: "section-title" }, "기본 개인정보 수정"),
                 h(
                   "div",
                   { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
@@ -1858,6 +1835,7 @@
                     { className: "form-field" },
                     h("label", null, "이름"),
                     h("input", {
+                      placeholder: "이름 입력",
                       value: currentUser.name,
                       onChange: (e) => updateCurrentUserField("name", e.target.value)
                     })
@@ -1867,6 +1845,7 @@
                     { className: "form-field" },
                     h("label", null, "세례명"),
                     h("input", {
+                      placeholder: "예: 요한",
                       value: currentUser.baptismalName,
                       onChange: (e) => updateCurrentUserField("baptismalName", e.target.value)
                     })
@@ -1876,6 +1855,7 @@
                     { className: "form-field" },
                     h("label", null, "축일"),
                     h("input", {
+                      placeholder: "예: 12월 27일",
                       value: currentUser.feastDay,
                       onChange: (e) => updateCurrentUserField("feastDay", e.target.value)
                     })
@@ -1969,6 +1949,7 @@
                 )
               ),
 
+              // 교사·신부님 전용 관리자 스튜디오
               adminUnlocked &&
                 h(
                   "div",
@@ -1977,9 +1958,43 @@
                     "div",
                     { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 } },
                     h("div", { className: "section-title", style: { margin: 0 } }, "교사·신부님 관리자 스튜디오"),
-                    h("button", { className: "pixel-btn", onClick: () => setAdminUnlocked(false) }, "잠그기")
+                    h("button", { type: "button", className: "pixel-btn", onClick: () => setAdminUnlocked(false) }, "잠그기")
                   ),
 
+                  // 성전 배경 사진 설정
+                  h(
+                    "div",
+                    { className: "pixel-box", style: { padding: 10, background: "#f7eed9", marginBottom: 10 } },
+                    h("div", { className: "section-title" }, "성전 배경화면 사진 설정"),
+                    h(
+                      "div",
+                      { className: "form-field" },
+                      h("label", null, "사진 파일 선택"),
+                      h("input", {
+                        type: "file",
+                        accept: "image/*",
+                        onChange: handlePhotoFileChange
+                      })
+                    ),
+                    h(
+                      "div",
+                      { className: "form-field" },
+                      h("label", null, "또는 이미지 주소(URL)"),
+                      h("input", {
+                        placeholder: "https://... 사진 링크",
+                        value: bgUrlInput,
+                        onChange: (e) => setBgUrlInput(e.target.value)
+                      })
+                    ),
+                    h(
+                      "div",
+                      { style: { display: "flex", gap: 6 } },
+                      h("button", { type: "button", className: "pixel-btn primary", style: { flex: 1 }, onClick: applyPhotoUrl }, "사진 적용"),
+                      h("button", { type: "button", className: "pixel-btn", onClick: clearPhotoBackground }, "기본 성전 배경")
+                    )
+                  ),
+
+                  // 학생 출석 · 미션 승인
                   h(
                     "div",
                     { className: "pixel-box", style: { padding: 10, background: "#f7eed9", marginBottom: 10 } },
@@ -1987,7 +2002,7 @@
                     h(
                       "div",
                       { className: "form-field" },
-                      h("label", null, "대상 학생/교사 선택"),
+                      h("label", null, "대상 선택"),
                       h(
                         "select",
                         {
@@ -1998,7 +2013,7 @@
                           h(
                             "option",
                             { key: st.id, value: st.id },
-                            `${st.name} (${st.baptismalName}) - ✝${st.graceCount} / 🪙${st.coins}`
+                            `${st.name || "이름 미입력"} (${st.baptismalName || "-"}) - ✝${st.graceCount} / 🪙${st.coins}`
                           )
                         )
                       )
@@ -2014,7 +2029,7 @@
                           className: "pixel-btn " + (managedStudent.attended ? "primary" : ""),
                           onClick: () => adminToggleStudentAttendance(managedStudent.id)
                         },
-                        managedStudent.attended ? "출석 완료 (결석으로 변경)" : "미출석 (출석으로 체크)"
+                        managedStudent.attended ? "출석 완료 (미출석으로 변경)" : "미출석 (출석으로 체크)"
                       )
                     ),
                     h(
@@ -2056,6 +2071,7 @@
                     )
                   ),
 
+                  // 주일별 전례 설정
                   h(
                     "div",
                     { className: "pixel-box", style: { padding: 10, background: "#f7eed9", marginBottom: 10 } },
@@ -2088,46 +2104,7 @@
                           h("option", { key: item.sundayDate, value: item.sundayDate }, `${item.dateLabel} - ${item.season}`)
                         )
                       )
-                    )
-                  ),
-
-                  h(
-                    "div",
-                    { style: { display: "flex", flexDirection: "column", gap: 8 } },
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "성전 배경 장식 테마"),
-                      h(
-                        "select",
-                        {
-                          value: liturgy.theme,
-                          onChange: (e) =>
-                            setState((p) => ({
-                              ...p,
-                              adminConfig: { ...p.adminConfig, autoLiturgy: false, theme: e.target.value }
-                            }))
-                        },
-                        h("option", { value: "advent" }, "대림·성탄 성전 (성탄 트리 · 대림환)"),
-                        h("option", { value: "default" }, "기본 연중/사순 성전"),
-                        h("option", { value: "easter" }, "부활·축일 꽃 장식 성전")
-                      )
                     ),
-
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "제대 안내판 날짜"),
-                      h("input", {
-                        value: liturgy.dateLabel,
-                        onChange: (e) =>
-                          setState((p) => ({
-                            ...p,
-                            adminConfig: { ...p.adminConfig, autoLiturgy: false, dateLabel: e.target.value }
-                          }))
-                      })
-                    ),
-
                     h(
                       "div",
                       { className: "form-field" },
@@ -2141,35 +2118,6 @@
                           }))
                       })
                     ),
-
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "제대 안내판 주일 안내"),
-                      h("input", {
-                        value: liturgy.note,
-                        onChange: (e) =>
-                          setState((p) => ({
-                            ...p,
-                            adminConfig: { ...p.adminConfig, autoLiturgy: false, note: e.target.value }
-                          }))
-                      })
-                    ),
-
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "매일미사 제1독서"),
-                      h("input", {
-                        value: liturgy.firstReading,
-                        onChange: (e) =>
-                          setState((p) => ({
-                            ...p,
-                            adminConfig: { ...p.adminConfig, autoLiturgy: false, firstReading: e.target.value }
-                          }))
-                      })
-                    ),
-
                     h(
                       "div",
                       { className: "form-field" },
@@ -2184,156 +2132,133 @@
                           }))
                       })
                     ),
-
                     h(
                       "div",
                       { className: "form-field" },
-                      h("label", null, "추천 성가 (줄바꿈으로 구분)"),
+                      h("label", null, "추천 성가 (줄바꿈 구분)"),
                       h("textarea", {
                         rows: 3,
                         value: songsText,
                         onChange: (e) => setSongsText(e.target.value)
                       }),
                       h("button", { type: "button", className: "pixel-btn", onClick: saveSongsConfig }, "성가 저장")
-                    ),
+                    )
+                  ),
 
+                  // 미션 & 옷장 추가
+                  h("div", { className: "section-title" }, "은총표 미션 항목 추가/삭제"),
+                  h(
+                    "form",
+                    { onSubmit: addCustomMission },
                     h(
                       "div",
                       { className: "form-field" },
-                      h("label", null, "우편함 하양성당 주일학교 공지 제목"),
+                      h("label", null, "새 미션 이름"),
                       h("input", {
-                        value: liturgy.noticeTitle,
-                        onChange: (e) =>
-                          setState((p) => ({ ...p, adminConfig: { ...p.adminConfig, noticeTitle: e.target.value } }))
+                        placeholder: "예: 묵주기도 1단 바치기",
+                        value: newMissionTitle,
+                        onChange: (e) => setNewMissionTitle(e.target.value)
                       })
                     ),
-
                     h(
                       "div",
-                      { className: "form-field" },
-                      h("label", null, "우편함 하양성당 주일학교 공지 내용"),
-                      h("textarea", {
-                        rows: 2,
-                        value: liturgy.noticeBody,
-                        onChange: (e) =>
-                          setState((p) => ({ ...p, adminConfig: { ...p.adminConfig, noticeBody: e.target.value } }))
-                      })
-                    ),
-
-                    h("div", { className: "section-title" }, "은총표 미션 항목 추가/삭제"),
-                    h(
-                      "form",
-                      { onSubmit: addCustomMission },
+                      { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
                       h(
                         "div",
                         { className: "form-field" },
-                        h("label", null, "새 미션 이름"),
+                        h("label", null, "은총표"),
                         h("input", {
-                          placeholder: "예: 묵주기도 1단 바치기",
-                          value: newMissionTitle,
-                          onChange: (e) => setNewMissionTitle(e.target.value)
+                          type: "number",
+                          value: newMissionGrace,
+                          onChange: (e) => setNewMissionGrace(e.target.value)
                         })
                       ),
                       h(
                         "div",
-                        { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
-                        h(
-                          "div",
-                          { className: "form-field" },
-                          h("label", null, "은총표"),
-                          h("input", {
-                            type: "number",
-                            value: newMissionGrace,
-                            onChange: (e) => setNewMissionGrace(e.target.value)
-                          })
-                        ),
-                        h(
-                          "div",
-                          { className: "form-field" },
-                          h("label", null, "코인"),
-                          h("input", {
-                            type: "number",
-                            value: newMissionCoins,
-                            onChange: (e) => setNewMissionCoins(e.target.value)
-                          })
-                        )
-                      ),
-                      h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%" } }, "미션 항목 추가")
-                    ),
-                    state.missions.map((m) =>
-                      h(
-                        "div",
-                        { key: m.id, style: { display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12 } },
-                        h("span", null, `${m.title} (✝${m.grace} / 🪙${m.coins})`),
-                        h("button", { type: "button", className: "pixel-btn", onClick: () => deleteMission(m.id) }, "삭제")
+                        { className: "form-field" },
+                        h("label", null, "코인"),
+                        h("input", {
+                          type: "number",
+                          value: newMissionCoins,
+                          onChange: (e) => setNewMissionCoins(e.target.value)
+                        })
                       )
                     ),
-
-                    h("div", { className: "section-title", style: { marginTop: 6 } }, "옷장 아이템 추가"),
+                    h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%", marginBottom: 8 } }, "미션 항목 추가")
+                  ),
+                  state.missions.map((m) =>
                     h(
-                      "form",
-                      { onSubmit: addCustomWardrobeItem },
+                      "div",
+                      { key: m.id, style: { display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginBottom: 4 } },
+                      h("span", null, `${m.title} (✝${m.grace} / 🪙${m.coins})`),
+                      h("button", { type: "button", className: "pixel-btn", onClick: () => deleteMission(m.id) }, "삭제")
+                    )
+                  ),
+
+                  h("div", { className: "section-title", style: { marginTop: 8 } }, "옷장 아이템 추가"),
+                  h(
+                    "form",
+                    { onSubmit: addCustomWardrobeItem },
+                    h(
+                      "div",
+                      { className: "form-field" },
+                      h("label", null, "아이템 이름"),
+                      h("input", {
+                        placeholder: "예: 성탄 후드",
+                        value: newItemName,
+                        onChange: (e) => setNewItemName(e.target.value)
+                      })
+                    ),
+                    h(
+                      "div",
+                      { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 } },
                       h(
                         "div",
                         { className: "form-field" },
-                        h("label", null, "아이템 이름"),
-                        h("input", {
-                          placeholder: "예: 성탄 후드",
-                          value: newItemName,
-                          onChange: (e) => setNewItemName(e.target.value)
-                        })
+                        h("label", null, "부위"),
+                        h(
+                          "select",
+                          { value: newItemSlot, onChange: (e) => setNewItemSlot(e.target.value) },
+                          h("option", { value: "hair" }, "헤어"),
+                          h("option", { value: "top" }, "상의"),
+                          h("option", { value: "bottom" }, "하의"),
+                          h("option", { value: "prop" }, "소품")
+                        )
                       ),
                       h(
                         "div",
-                        { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 } },
+                        { className: "form-field" },
+                        h("label", null, "스타일"),
                         h(
-                          "div",
-                          { className: "form-field" },
-                          h("label", null, "부위"),
-                          h(
-                            "select",
-                            { value: newItemSlot, onChange: (e) => setNewItemSlot(e.target.value) },
-                            h("option", { value: "hair" }, "헤어"),
-                            h("option", { value: "top" }, "상의"),
-                            h("option", { value: "bottom" }, "하의"),
-                            h("option", { value: "prop" }, "소품")
-                          )
-                        ),
-                        h(
-                          "div",
-                          { className: "form-field" },
-                          h("label", null, "스타일"),
-                          h(
-                            "select",
-                            { value: newItemStyle, onChange: (e) => setNewItemStyle(e.target.value) },
-                            h("option", { value: "cap" }, "모자"),
-                            h("option", { value: "short" }, "단발"),
-                            h("option", { value: "alb" }, "전례복"),
-                            h("option", { value: "hoodie" }, "후드"),
-                            h("option", { value: "pants" }, "긴바지"),
-                            h("option", { value: "rosary" }, "묵주"),
-                            h("option", { value: "bible" }, "성경")
-                          )
-                        ),
-                        h(
-                          "div",
-                          { className: "form-field" },
-                          h("label", null, "코인"),
-                          h("input", {
-                            type: "number",
-                            value: newItemPrice,
-                            onChange: (e) => setNewItemPrice(e.target.value)
-                          })
+                          "select",
+                          { value: newItemStyle, onChange: (e) => setNewItemStyle(e.target.value) },
+                          h("option", { value: "cap" }, "모자"),
+                          h("option", { value: "short" }, "단발"),
+                          h("option", { value: "alb" }, "전례복"),
+                          h("option", { value: "hoodie" }, "후드"),
+                          h("option", { value: "pants" }, "긴바지"),
+                          h("option", { value: "rosary" }, "묵주"),
+                          h("option", { value: "bible" }, "성경")
                         )
                       ),
-                      h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%" } }, "아이템 추가")
+                      h(
+                        "div",
+                        { className: "form-field" },
+                        h("label", null, "코인"),
+                        h("input", {
+                          type: "number",
+                          value: newItemPrice,
+                          onChange: (e) => setNewItemPrice(e.target.value)
+                        })
+                      )
                     ),
+                    h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%", marginBottom: 8 } }, "아이템 추가")
+                  ),
 
-                    h(
-                      "button",
-                      { type: "button", className: "pixel-btn", onClick: resetAllToDefault },
-                      "전체 기본값 초기화"
-                    )
+                  h(
+                    "button",
+                    { type: "button", className: "pixel-btn", style: { width: "100%" }, onClick: resetAllToDefault },
+                    "전체 기본값 초기화"
                   )
                 ),
 
@@ -2346,7 +2271,9 @@
               h(
                 "div",
                 { className: "secret-footer", onClick: handleSecretFooterTap },
-                "천주교 대구대교구 하양성당 주일학교 · v1.0"
+                adminUnlocked
+                  ? "천주교 대구대교구 하양성당 주일학교 · 관리자 모드 활성"
+                  : "천주교 대구대교구 하양성당 주일학교 · v1.0"
               )
             )
         ),
@@ -2377,6 +2304,84 @@
           )
         ),
 
+        // 기본 개인정보 우선 입력 모달
+        showOnboarding &&
+          h(
+            "div",
+            { className: "modal-backdrop" },
+            h(
+              "div",
+              { className: "modal-card pixel-box", onClick: (e) => e.stopPropagation() },
+              h(
+                "div",
+                { className: "modal-header" },
+                h("h3", null, "기본 개인정보 입력"),
+                h(
+                  "button",
+                  { className: "pixel-btn", onClick: () => setShowOnboarding(false) },
+                  "나중에"
+                )
+              ),
+              h(
+                "p",
+                { style: { fontSize: 12.5, color: "var(--ink-soft)", marginTop: 0 } },
+                "하양성당 주일학교 성전에 입장하기 전에 기본 정보를 먼저 입력해 주세요."
+              ),
+              h(
+                "form",
+                { onSubmit: saveInitialProfile },
+                h(
+                  "div",
+                  { className: "form-field" },
+                  h("label", null, "이름 *"),
+                  h("input", {
+                    placeholder: "예: 권우현",
+                    value: draftName,
+                    onChange: (e) => setDraftName(e.target.value),
+                    autoFocus: true
+                  })
+                ),
+                h(
+                  "div",
+                  { className: "form-field" },
+                  h("label", null, "세례명"),
+                  h("input", {
+                    placeholder: "예: 요한",
+                    value: draftBaptismal,
+                    onChange: (e) => setDraftBaptismal(e.target.value)
+                  })
+                ),
+                h(
+                  "div",
+                  { className: "form-field" },
+                  h("label", null, "축일"),
+                  h("input", {
+                    placeholder: "예: 12월 27일",
+                    value: draftFeast,
+                    onChange: (e) => setDraftFeast(e.target.value)
+                  })
+                ),
+                h(
+                  "div",
+                  { className: "form-field" },
+                  h("label", null, "신분"),
+                  h(
+                    "select",
+                    { value: draftRole, onChange: (e) => setDraftRole(e.target.value) },
+                    h("option", { value: "학생" }, "학생"),
+                    h("option", { value: "교사" }, "교사")
+                  )
+                ),
+                h(
+                  "button",
+                  { type: "submit", className: "pixel-btn primary", style: { width: "100%" } },
+                  "저장하고 성전 입장"
+                )
+              )
+            )
+          ),
+
+        // 교사·신부님 비밀번호 모달
         showPinPrompt &&
           h(
             "div",
@@ -2478,24 +2483,30 @@
                     h("h3", null, "성전에서 만난 하양성당 친구들"),
                     h("button", { className: "pixel-btn", onClick: () => setModal(null) }, "닫기")
                   ),
-                  otherFriends.map((f) =>
-                    h(
-                      "div",
-                      {
-                        key: f.id,
-                        className: "friend-row pixel-box",
-                        style: { marginBottom: 8, cursor: "pointer" },
-                        onClick: () => setModal({ type: "friendDetail", data: f })
-                      },
-                      h(
-                        "div",
-                        null,
-                        h("strong", null, `${f.name} (${f.baptismalName})`),
-                        h("div", { style: { fontSize: 12, color: "var(--ink-soft)" } }, `${f.role} · 축일 ${f.feastDay}`)
-                      ),
-                      h("span", { className: "badge " + (f.online ? "done" : "todo") }, f.online ? "접속 중" : "오프라인")
-                    )
-                  )
+                  otherFriends.length === 0
+                    ? h(
+                        "p",
+                        { style: { fontSize: 13, color: "var(--ink-soft)" } },
+                        "아직 성전에 들어온 친구가 없습니다."
+                      )
+                    : otherFriends.map((f) =>
+                        h(
+                          "div",
+                          {
+                            key: f.id,
+                            className: "friend-row pixel-box",
+                            style: { marginBottom: 8, cursor: "pointer" },
+                            onClick: () => setModal({ type: "friendDetail", data: f })
+                          },
+                          h(
+                            "div",
+                            null,
+                            h("strong", null, `${f.name} (${f.baptismalName})`),
+                            h("div", { style: { fontSize: 12, color: "var(--ink-soft)" } }, `${f.role} · 축일 ${f.feastDay}`)
+                          ),
+                          h("span", { className: "badge " + (f.online ? "done" : "todo") }, f.online ? "접속 중" : "오프라인")
+                        )
+                      )
                 ),
 
               modal.type === "friendDetail" &&
