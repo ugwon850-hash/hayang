@@ -1,603 +1,279 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#b35c38" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a5f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="하양성당 주일학교" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>하양성당 주일학교</title>
-  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Galmuri11:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #dfd0b4;
-      --bg-panel: #f7eed9;
-      --bg-card: #fff9ec;
-      --brick-dark: #7d3c23;
-      --brick-mid: #b25a37;
-      --brick-light: #cb724d;
-      --ink: #3b2618;
-      --ink-soft: #75563e;
-      --accent-gold: #d4961d;
-      --accent-green: #3c7a57;
-      --border-px: #4a2e1b;
+      --bg-outer: #0d1522;
+      --bg-app: #f7f4ec;
+      --surface: #ffffff;
+      --surface-soft: #efeae0;
+      --ink: #1b2432;
+      --ink-muted: #5f6c7b;
+      --navy: #1e3a5f;
+      --gold: #c99b2e;
+      --gold-soft: #fdf4dc;
+      --crimson: #b83b4a;
+      --emerald: #237a57;
+      --border: #d8d0c0;
     }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
-
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
       background: var(--bg-outer);
       color: var(--ink);
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100%;
     }
-
+    .pixel-font {
+      font-family: "Galmuri11", monospace;
+    }
     .app-shell {
-      position: relative;
       width: 100%;
       max-width: 430px;
-      height: 100dvh;
-      background: var(--bg-panel);
-      border-left: 3px solid var(--border-px);
-      border-right: 3px solid var(--border-px);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 0 32px rgba(59, 38, 24, 0.22);
-    }
-
-    .pixel-box {
-      background: var(--bg-card);
-      border: 2.5px solid var(--border-px);
-      box-shadow: inset -2px -2px 0 #e6d4b3, inset 2px 2px 0 #ffffff, 0 3px 0 rgba(74, 46, 27, 0.24);
-      border-radius: 8px;
-    }
-
-    .pixel-btn {
-      background: #f3dfb8;
-      border: 2px solid var(--border-px);
-      box-shadow: inset -2px -2px 0 #d5b884, 0 2px 0 var(--border-px);
-      border-radius: 6px;
-      color: var(--ink);
-      font-weight: 700;
-      padding: 8px 12px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .pixel-btn:active {
-      transform: translateY(2px);
-      box-shadow: inset 1px 1px 0 #d5b884;
-    }
-
-    .pixel-btn.primary {
-      background: #f6c453;
-    }
-
-    .pixel-btn.active {
-      background: #8c472b;
-      color: #fff9ec;
-    }
-
-    .loading-screen {
-      position: fixed;
-      inset: 0;
-      max-width: 430px;
+      min-height: 100dvh;
       margin: 0 auto;
-      z-index: 100;
-      background:
-        repeating-linear-gradient(0deg, var(--brick-mid) 0 24px, var(--brick-dark) 24px 28px),
-        repeating-linear-gradient(90deg, transparent 0 54px, var(--brick-dark) 54px 58px);
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .loading-card {
-      width: 100%;
-      height: 100%;
-      background: var(--bg-panel);
-      border: 4px solid var(--border-px);
-      border-radius: 8px;
+      background: var(--bg-app);
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 12px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+      overflow-x: hidden;
     }
-
-    .loading-parish {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--ink-soft);
-      background: #f3dfb8;
-      border: 2px solid var(--border-px);
-      border-radius: 999px;
-      padding: 4px 12px;
-    }
-
-    .loading-card h1 {
-      margin: 0;
-      font-size: 23px;
-      color: var(--brick-dark);
-    }
-
-    .loading-card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-
-    .main-content {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      position: relative;
-    }
-
-    .main-content.no-scroll {
-      overflow: hidden;
-    }
-
-    .sanctuary-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      touch-action: none;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    .sanctuary-photo-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(34, 20, 10, 0.16);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .sanctuary-bg-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .sanctuary-hud {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 12;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-    }
-
-    .hud-left-buttons {
-      display: flex;
-      gap: 8px;
-      pointer-events: auto;
-    }
-
-    .hud-square-btn {
-      height: 40px;
-      min-width: 42px;
-      padding: 0 10px;
-      background: var(--bg-card);
-      border: 2.5px solid var(--border-px);
-      border-radius: 9px;
-      box-shadow: inset -2px -2px 0 #e6d4b3, 0 2px 0 rgba(74, 46, 27, 0.35);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .hud-currency-card {
-      pointer-events: auto;
-      background: var(--bg-card);
-      border: 2.5px solid var(--border-px);
-      border-radius: 9px;
-      box-shadow: inset -2px -2px 0 #e6d4b3, 0 2px 0 rgba(74, 46, 27, 0.35);
-      padding: 5px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 84px;
-    }
-
-    .currency-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .liturgy-plaque {
-      position: absolute;
-      top: 13.5%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      max-width: 255px;
-      background: #fff9ec;
-      border: 2.5px solid var(--border-px);
-      border-radius: 8px;
-      box-shadow: inset 0 0 0 2px #ead7b3, 0 3px 0 rgba(74, 46, 27, 0.25);
-      padding: 6px 8px;
-      text-align: center;
-      z-index: 6;
-      cursor: pointer;
-    }
-
-    .liturgy-plaque .parish-row {
-      font-size: 10px;
-      font-weight: 900;
-      color: var(--brick-dark);
-    }
-
-    .liturgy-plaque .date-row {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--ink-soft);
-    }
-
-    .liturgy-plaque .season-row {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--ink);
-      margin: 1px 0;
-    }
-
-    .liturgy-plaque .note-row {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--brick-dark);
-    }
-
-    .cross-hitbox {
-      position: absolute;
-      top: 25.5%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 64px;
-      height: 76px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      z-index: 7;
-    }
-
-    .empty-sanctuary-banner {
-      position: absolute;
-      bottom: 24px;
-      left: 16px;
-      right: 16px;
-      z-index: 10;
+    .topbar {
+      background: linear-gradient(180deg, #244570 0%, #18304f 100%);
+      color: #fff;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 249, 236, 0.95);
-    }
-
-    .sub-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      background:
-        repeating-linear-gradient(0deg, var(--brick-mid) 0 16px, var(--brick-dark) 16px 19px),
-        repeating-linear-gradient(90deg, transparent 0 36px, var(--brick-dark) 36px 39px);
-      border-bottom: 3px solid var(--border-px);
-    }
-
-    .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 2px solid var(--border-px);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .char-entity {
-      position: absolute;
-      transform: translate(-50%, -88%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      z-index: 9;
-      transition: left 0.35s linear, top 0.35s linear;
-    }
-
-    .char-nametag {
-      margin-top: 2px;
-      background: rgba(255, 249, 236, 0.92);
-      border: 1.5px solid var(--border-px);
-      border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 1px 0 rgba(74, 46, 27, 0.3);
-    }
-
-    .bottom-dock {
-      position: relative;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
       z-index: 20;
-      padding: 8px 12px 12px;
-      background: #e5c38b;
-      border-top: 2px solid #cfa86b;
     }
-
-    .bottom-nav-frame {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--bg-card);
-      border: 3px solid var(--border-px);
-      border-radius: 10px;
-      box-shadow: inset 0 0 0 2px #ead7b3, 0 3px 0 var(--border-px);
-      overflow: hidden;
-    }
-
-    .nav-btn {
-      position: relative;
-      background: transparent;
-      border: none;
-      padding: 9px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--ink-soft);
-      cursor: pointer;
-    }
-
-    .nav-btn:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 18%;
-      height: 64%;
-      width: 2px;
-      background: #d8c29d;
-    }
-
-    .nav-btn.active {
-      background: #f5e2ba;
-      color: var(--brick-dark);
-      font-weight: 900;
-    }
-
-    .tab-page {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 24px;
-    }
-
-    .section-title {
+    .topbar-title {
       font-size: 15px;
-      font-weight: 900;
-      margin: 0 0 6px 0;
-      color: var(--brick-dark);
-    }
-
-    .info-notice {
-      background: #f3e4c3;
-      border: 2px solid var(--border-px);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.45;
-    }
-
-    .switch-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mission-item, .friend-row, .verse-item {
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .mission-reward {
-      font-size: 12px;
       font-weight: 800;
-      color: var(--brick-dark);
+      letter-spacing: -0.01em;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
+    .topbar-sub {
       font-size: 11px;
-      font-weight: 800;
-      border: 1.5px solid var(--border-px);
+      color: #f3dc9b;
+      margin-top: 2px;
     }
-
-    .badge.done {
-      background: #d8f0df;
-      color: var(--accent-green);
-    }
-
-    .badge.todo {
-      background: #f5e6c8;
-      color: var(--ink-soft);
-    }
-
-    .wardrobe-preview-box {
-      padding: 14px;
+    .stat-pill-group {
       display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 12px;
-    }
-
-    .color-swatches {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .swatch-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2.5px solid var(--border-px);
-      cursor: pointer;
-    }
-
-    .swatch-btn.selected {
-      outline: 3px solid var(--accent-gold);
-      transform: scale(1.1);
-    }
-
-    .item-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .shop-card {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
-    }
-
-    .profile-card {
-      padding: 14px;
-      display: flex;
-      gap: 12px;
       align-items: center;
     }
-
-    .sacrament-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .sacrament-btn {
-      padding: 10px;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .form-field label {
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 9px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink-soft);
+      white-space: nowrap;
     }
-
-    .form-field input, .form-field select, .form-field textarea {
-      border: 2px solid var(--border-px);
-      border-radius: 6px;
-      padding: 7px 9px;
-      background: #fffdf8;
-      color: var(--ink);
+    .content-area {
+      flex: 1;
+      padding: 14px 14px 86px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(27, 36, 50, 0.05);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sanctuary-stage {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: 16px;
+      border: 2px solid var(--navy);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 232, 163, 0.55), transparent 55%),
+        linear-gradient(180deg, #2d4c73 0%, #5b789c 45%, #d6cbb5 46%, #cbbd9f 100%);
+      cursor: pointer;
+      user-select: none;
+    }
+    .sanctuary-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .altar-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 48, 79, 0.88);
+      color: #ffe399;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .char-token {
+      position: absolute;
+      transform: translate(-50%, -65%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 0.45s ease-out, top 0.45s ease-out;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .char-badge {
+      margin-top: 2px;
+      background: rgba(27, 36, 50, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .char-badge.me {
+      background: var(--gold);
+      color: #1b2432;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
       font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
       font-family: inherit;
     }
-
-    .secret-footer {
-      text-align: center;
-      font-size: 11px;
-      color: var(--ink-soft);
-      padding: 8px 0 4px;
-      opacity: 0.85;
-      cursor: pointer;
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      max-width: 430px;
-      margin: 0 auto;
-      background: rgba(34, 20, 10, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+    .btn-gold {
+      background: var(--gold);
+      color: #1b2432;
     }
-
-    .modal-card {
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .input, .select {
       width: 100%;
-      max-height: 82dvh;
-      overflow-y: auto;
-      padding: 16px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      margin-bottom: 8px;
     }
-
-    .modal-header {
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 8px 4px 10px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-family: inherit;
     }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16px;
-      color: var(--brick-dark);
+    .nav-btn.active {
+      color: var(--navy);
+      background: var(--gold-soft);
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--ink);
+      margin: 2px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .chip.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(27, 36, 50, 0.94);
+      color: #ffe399;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -605,270 +281,112 @@
   <div id="root"></div>
 
   <script type="module">
-    import React, { useState, useEffect, useRef } from "https://esm.sh/react@18.3.1";
+    import React, { useEffect, useMemo, useRef, useState } from "https://esm.sh/react@18.3.1";
+    import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-    const h = React.createElement;
-    const STORAGE_KEY = "hayang_catholic_sunday_school_v3";
-    const ADMIN_PIN = "1928";
 
     const SUPABASE_URL = "https://rtndzrkfkncjqfnwfglj.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wvgD_MaBhnvN_HjOBG13Zw_HutVrdwg";
     const SUPABASE_TABLE = "hayang_app_state";
     const SUPABASE_ROW_ID = "main";
+    const ADMIN_PIN = "1928";
 
     const supabaseClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    const manifestObj = {
-      name: "하양성당 주일학교",
-      short_name: "하양주일학교",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#f7eed9",
-      theme_color: "#b35c38",
-      icons: []
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-    document.getElementById("pwa-manifest-link").href = URL.createObjectURL(manifestBlob);
-
-    const WEEKLY_LITURGY_DB = [
-      {
-        sundayDate: "2026-11-29",
-        dateLabel: "2026년 11월 29일",
-        season: "대림 제1주일",
-        theme: "advent",
-        note: "새 전례력 시작 · 깨어 기다림",
-        firstReading: "이사야서 2,1-5",
-        gospel: "마태오 복음 24,37-44 — 깨어 준비하고 있어라.",
-        songs: ["입당: 101번 오소서 엠마누엘", "봉헌: 103번 주님의 길을 닦아라", "파견: 104번 주님 오심을 기다리며"]
-      },
-      {
-        sundayDate: "2026-12-06",
-        dateLabel: "2026년 12월 06일",
-        season: "대림 제2주일",
-        theme: "advent",
-        note: "인권 주일 · 사회 교리 주간",
-        firstReading: "이사야서 11,1-10",
-        gospel: "마태오 복음 3,1-12 — 회개하고 주님의 길을 곧게 내어라.",
-        songs: ["입당: 104번 주님 오심을 기다리며", "봉헌: 112번 마라나타", "파견: 108번 기뻐하라 시온 딸들아"]
-      },
-      {
-        sundayDate: "2026-12-13",
-        dateLabel: "2026년 12월 13일",
-        season: "대림 제3주일 (자선 주일)",
-        theme: "advent",
-        note: "기쁨의 주일 · 장미빛 초 점화",
-        firstReading: "이사야서 35,1-6ㄱ.10",
-        gospel: "마태오 복음 11,2-11 — 오실 분이 선생님이십니까?",
-        songs: ["입당: 107번 기뻐하여라", "봉헌: 215번 사랑의 송가", "파견: 108번 기뻐하라 시온 딸들아"]
-      },
-      {
-        sundayDate: "2026-12-20",
-        dateLabel: "2026년 12월 20일",
-        season: "대림 제4주일",
-        theme: "advent",
-        note: "성탄 준비 주간 · 네 번째 초 점화",
-        firstReading: "이사야서 7,10-14",
-        gospel: "마태오 복음 1,18-24 — 동정녀가 잉태하여 아들을 낳으리니 임마누엘이라 하리라.",
-        songs: ["입당: 101번 오소서 엠마누엘", "봉헌: 110번 아베 마리아", "파견: 114번 고요한 밤 거룩한 밤"]
-      },
-      {
-        sundayDate: "2026-12-27",
-        dateLabel: "2026년 12월 27일",
-        season: "예수, 마리아, 요셉의 성가정 축일",
-        theme: "advent",
-        note: "가정 성화 주간",
-        firstReading: "집회서 3,2-6.12-14",
-        gospel: "마태오 복음 2,13-15.19-23 — 일어나 아기와 그 어머니를 데리고 이집트로 피신하여라.",
-        songs: ["입당: 115번 기쁘다 구주 오셨네", "봉헌: 281번 성가정의 노래", "파견: 117번 천사들의 노래가"]
-      },
-      {
-        sundayDate: "2027-01-03",
-        dateLabel: "2027년 01월 03일",
-        season: "주님 공현 대축일",
-        theme: "default",
-        note: "동방 박사들의 경배",
-        firstReading: "이사야서 60,1-6",
-        gospel: "마태오 복음 2,1-12 — 우리는 동방에서 그분의 별을 보고 경배하러 왔습니다.",
-        songs: ["입당: 121번 동방의 세 박사", "봉헌: 122번 별을 따라", "파견: 115번 기쁘다 구주 오셨네"]
-      }
-    ];
-
-    function getAutoSundayLiturgy(baseDate = new Date()) {
-      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
-      const dayOfWeek = d.getDay();
-      const diffToSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
-      const targetSunday = new Date(d);
-      targetSunday.setDate(d.getDate() + diffToSunday);
-
-      const yyyy = targetSunday.getFullYear();
-      const mm = String(targetSunday.getMonth() + 1).padStart(2, "0");
-      const dd = String(targetSunday.getDate()).padStart(2, "0");
-      const isoKey = `${yyyy}-${mm}-${dd}`;
-
-      const exact = WEEKLY_LITURGY_DB.find((item) => item.sundayDate === isoKey);
-      if (exact) return exact;
-
-      const m = targetSunday.getMonth() + 1;
-      const dateNum = targetSunday.getDate();
-      let season = "연중 주일";
-      let theme = "default";
-      let note = "주님의 날 · 하양성당 주일 미사";
-
-      if ((m === 11 && dateNum >= 27) || (m === 12 && dateNum <= 24)) {
-        const week = m === 11 ? 1 : Math.min(4, Math.floor((dateNum - 1) / 7) + 1);
-        season = `대림 제${week}주일`;
-        theme = "advent";
-        note = "구세주 오심을 기다리는 대림 시기";
-      } else if ((m === 12 && dateNum >= 25) || (m === 1 && dateNum <= 10)) {
-        season = "성탄 시기 주일";
-        theme = "advent";
-        note = "아기 예수님 탄생을 기뻐하는 시기";
-      } else if (m === 3 || (m === 4 && dateNum <= 10)) {
-        season = "사순 시기 주일";
-        theme = "default";
-        note = "기도와 회개, 나눔의 사순 시기";
-      } else if (m === 4 || m === 5) {
-        season = "부활 시기 주일";
-        theme = "easter";
-        note = "알렐루야! 주님 부활을 기뻐하는 시기";
-      }
-
-      return {
-        sundayDate: isoKey,
-        dateLabel: `${yyyy}년 ${mm}월 ${dd}일`,
-        season,
-        theme,
-        note,
-        firstReading: "매일미사 해당 주일 제1독서",
-        gospel: "매일미사 해당 주일 복음 말씀 — 주님의 말씀을 마음에 새깁시다.",
-        songs: ["입당: 1번 주님께 노래하라", "봉헌: 215번 사랑의 송가", "파견: 506번 주님의 뜻을 이루소서"]
-      };
-    }
-
-    const INITIAL_MISSIONS = [
-      { id: "m1", title: "주일미사 참석", grace: 1, coins: 10 },
-      { id: "m2", title: "해설 · 반주 · 복사", grace: 1, coins: 10 },
-      { id: "m3", title: "독서", grace: 1, coins: 7 },
-      { id: "m4", title: "보편지향기도", grace: 1, coins: 5 },
-      { id: "m5", title: "친구 초대하기", grace: 1, coins: 10 }
-    ];
-
-    const INITIAL_WARDROBE_ITEMS = [
-      { id: "hair_none", slot: "hair", name: "기본머리", price: 0, style: "none" },
-      { id: "hair_short", slot: "hair", name: "단정한 단발", price: 15, style: "short" },
-      { id: "hair_cap", slot: "hair", name: "주일 모자", price: 20, style: "cap" },
-      { id: "top_tank", slot: "top", name: "기본 민소매", price: 0, style: "tank" },
-      { id: "top_alb", slot: "top", name: "복사/전례 옷", price: 25, style: "alb" },
-      { id: "top_hoodie", slot: "top", name: "따뜻한 후드", price: 20, style: "hoodie" },
-      { id: "bottom_shorts", slot: "bottom", name: "반바지", price: 0, style: "shorts" },
-      { id: "bottom_pants", slot: "bottom", name: "긴바지", price: 15, style: "pants" },
-      { id: "prop_none", slot: "prop", name: "소품 없음", price: 0, style: "none" },
-      { id: "prop_rosary", slot: "prop", name: "묵주", price: 15, style: "rosary" },
-      { id: "prop_bible", slot: "prop", name: "성경책", price: 20, style: "bible" }
-    ];
-
-    const COLOR_PALETTE = ["#e8d8b5", "#5c80bc", "#c95b48", "#4e8c67", "#8d63a8", "#3b2618", "#f0b441"];
-    const INITIAL_STUDENTS = [];
-    const autoInitialLiturgy = getAutoSundayLiturgy();
-
-    const DEFAULT_STATE = {
-      parishName: "하양성당 주일학교",
-      backgroundPhoto: "",
-      adminConfig: {
-        autoLiturgy: true,
-        selectedSundayDate: autoInitialLiturgy.sundayDate,
-        theme: autoInitialLiturgy.theme,
-        dateLabel: autoInitialLiturgy.dateLabel,
-        season: autoInitialLiturgy.season,
-        note: autoInitialLiturgy.note,
-        firstReading: autoInitialLiturgy.firstReading,
-        gospel: autoInitialLiturgy.gospel,
-        songs: autoInitialLiturgy.songs,
-        noticeTitle: "하양성당 주일학교 안내",
-        noticeBody: "미사 시작 10분 전까지 성전 자리에 모여 성가 연습과 기도를 함께해요!"
-      },
-      missions: INITIAL_MISSIONS,
-      wardrobeItems: INITIAL_WARDROBE_ITEMS,
-      students: INITIAL_STUDENTS,
-      ownedItems: ["hair_none", "top_tank", "bottom_shorts", "prop_none"],
-      equipped: {
-        hair: "hair_none",
-        top: "top_tank",
-        bottom: "bottom_shorts",
-        prop: "prop_none"
-      },
-      itemColors: {
-        hair: "#3b2618",
-        top: "#e8d8b5",
-        bottom: "#3b2618",
-        prop: "#d4961d"
-      },
-      verses: [
-        { id: "v1", ref: "마태오 28,20", text: "보라, 내가 세상 끝 날까지 언제나 너희와 함께 있겠다." }
-      ]
-    };
-
     function getDeviceId() {
-      let id = localStorage.getItem("hayang_device_id");
+      const key = "hayang_device_id_v1";
+      let id = localStorage.getItem(key);
       if (!id) {
         id = "dev_" + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem("hayang_device_id", id);
+        localStorage.setItem(key, id);
       }
       return id;
     }
 
     const DEVICE_ID = getDeviceId();
 
-    function normalizeState(rawState) {
-      const parsed = rawState || {};
-      const mergedAdmin = { ...DEFAULT_STATE.adminConfig, ...(parsed.adminConfig || {}) };
-      if (mergedAdmin.autoLiturgy) {
-        const latest = getAutoSundayLiturgy();
-        Object.assign(mergedAdmin, {
-          selectedSundayDate: latest.sundayDate,
-          theme: latest.theme,
-          dateLabel: latest.dateLabel,
-          season: latest.season,
-          note: latest.note,
-          firstReading: latest.firstReading,
-          gospel: latest.gospel,
-          songs: latest.songs
-        });
-      }
+    const DEFAULT_MISSIONS = [
+      { id: "m1", title: "주일 미사 참례하기", rewardGrace: 2, rewardCoin: 30 },
+      { id: "m2", title: "식사 전·후 기도 드리기", rewardGrace: 1, rewardCoin: 20 },
+      { id: "m3", title: "성경 말씀 한 구절 필사하기", rewardGrace: 1, rewardCoin: 25 },
+      { id: "m4", title: "부모님·친구 돕기", rewardGrace: 1, rewardCoin: 20 }
+    ];
+
+    const DEFAULT_WARDROBE = [
+      { id: "w_alb", name: "하얀 복사용 장백의", category: "outfit", price: 0, color: "#f8fafc" },
+      { id: "w_robe", name: "전례 단정 로브", category: "outfit", price: 40, color: "#1e3a5f" },
+      { id: "w_hoodie", name: "주일학교 후드티", category: "outfit", price: 50, color: "#b83b4a" },
+      { id: "w_halo", name: "은총 빛 링", category: "acc", price: 30, color: "#eab308" },
+      { id: "w_rosary", name: "묵주 목걸이", category: "acc", price: 35, color: "#237a57" }
+    ];
+
+    const DEFAULT_STATE = {
+      adminConfig: {
+        liturgyTitle: "대림 제2주일 · 빛을 예비하는 주일",
+        hymnTitle: "성가 123장 · 주여 임하소서",
+        verseText: "“너희는 광야에서 주의 길을 예비하고, 사막에서 우리 하느님의 대로(大路)를 평탄하게 하여라.” (이사 40,3)"
+      },
+      backgroundPhoto: "",
+      missions: DEFAULT_MISSIONS,
+      wardrobeItems: DEFAULT_WARDROBE,
+      students: []
+    };
+
+    function createDefaultStudent(id) {
+      const offset = (id.charCodeAt(id.length - 1) % 7) * 9;
       return {
-        ...DEFAULT_STATE,
-        ...parsed,
-        backgroundPhoto: parsed.backgroundPhoto || "",
-        students: Array.isArray(parsed.students) ? parsed.students : [],
-        missions: Array.isArray(parsed.missions) && parsed.missions.length ? parsed.missions : DEFAULT_STATE.missions,
-        wardrobeItems: Array.isArray(parsed.wardrobeItems) && parsed.wardrobeItems.length ? parsed.wardrobeItems : DEFAULT_STATE.wardrobeItems,
-        ownedItems: Array.isArray(parsed.ownedItems) ? parsed.ownedItems : DEFAULT_STATE.ownedItems,
-        equipped: { ...DEFAULT_STATE.equipped, ...(parsed.equipped || {}) },
-        itemColors: { ...DEFAULT_STATE.itemColors, ...(parsed.itemColors || {}) },
-        verses: Array.isArray(parsed.verses) ? parsed.verses : DEFAULT_STATE.verses,
-        adminConfig: mergedAdmin
+        id,
+        name: "",
+        baptismalName: "",
+        feastDay: "",
+        role: "학생",
+        grade: "초등부",
+        sacrament: "세례 전(예비신자)",
+        x: 20 + offset,
+        y: 66 + (offset % 18),
+        graceCount: 0,
+        coins: 50,
+        attendanceCount: 0,
+        lastAttendanceDate: "",
+        completedMissions: [],
+        ownedItems: ["w_alb"],
+        equippedOutfit: "w_alb",
+        equippedAcc: "",
+        outfitColor: "#f8fafc",
+        updatedAt: Date.now()
+      };
+    }
+
+    function normalizeState(raw) {
+      const safe = raw && typeof raw === "object" ? raw : {};
+      const adminConfig = {
+        ...DEFAULT_STATE.adminConfig,
+        ...(safe.adminConfig && typeof safe.adminConfig === "object" ? safe.adminConfig : {})
+      };
+      const missions = Array.isArray(safe.missions) && safe.missions.length > 0 ? safe.missions : DEFAULT_MISSIONS;
+      const wardrobeItems = Array.isArray(safe.wardrobeItems) && safe.wardrobeItems.length > 0 ? safe.wardrobeItems : DEFAULT_WARDROBE;
+      const students = Array.isArray(safe.students)
+        ? safe.students.filter((s) => s && typeof s.id === "string" && s.name && s.name.trim())
+        : [];
+      return {
+        adminConfig,
+        backgroundPhoto: typeof safe.backgroundPhoto === "string" ? safe.backgroundPhoto : "",
+        missions,
+        wardrobeItems,
+        students
       };
     }
 
     const SupabaseSync = {
-      headers() {
-        return {
-          apikey: SUPABASE_API_KEY,
-          "Content-Type": "application/json",
-          Prefer: "resolution=merge-duplicates,return=representation"
-        };
-      },
       async fetchSharedState() {
         try {
-          const url = `${SUPABASE_REST_BASE}/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=payload`;
-          const res = await fetch(url, { headers: this.headers(), cache: "no-store" });
-          if (!res.ok) return null;
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-            return normalizeState(rows[0].payload);
-          }
-          return null;
+          const { data, error } = await supabaseClient
+            .from(SUPABASE_TABLE)
+            .select("payload")
+            .eq("id", SUPABASE_ROW_ID)
+            .maybeSingle();
+          if (error || !data || !data.payload) return null;
+          return normalizeState(data.payload);
         } catch {
           return null;
         }
@@ -892,1807 +410,667 @@
             students: mergedStudents
           };
 
-          const url = `${SUPABASE_REST_BASE}/${SUPABASE_TABLE}?on_conflict=id`;
-          await fetch(url, {
-            method: "POST",
-            headers: this.headers(),
-            body: JSON.stringify([
+          await supabaseClient
+            .from(SUPABASE_TABLE)
+            .upsert(
               {
                 id: SUPABASE_ROW_ID,
                 payload: mergedPayload,
                 updated_at: new Date().toISOString()
-              }
-            ])
-          });
+              },
+              { onConflict: "id" }
+            );
         } catch {
           // 네트워크 오류 시 무시
         }
       }
     };
 
-    const DataStore = {
-      load() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return DEFAULT_STATE;
-          return normalizeState(JSON.parse(raw));
-        } catch {
-          return DEFAULT_STATE;
-        }
-      },
-      save(state) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // 용량 초과 시 무시
-        }
-      }
-    };
+    function PixelCharacter({ student, isMe }) {
+      const outfitColor = student.outfitColor || "#f8fafc";
+      const hasHalo = student.equippedAcc === "w_halo";
+      const hasRosary = student.equippedAcc === "w_rosary";
 
-    function SanctuaryBackgroundSVG({ theme = "advent" }) {
-      const showAdventItems = theme === "advent";
-      const showEasterItems = theme === "easter";
-
-      return h(
+      return React.createElement(
         "svg",
-        {
-          className: "sanctuary-bg-svg",
-          viewBox: "0 0 360 640",
-          preserveAspectRatio: "none"
-        },
-        h(
-          "defs",
-          null,
-          h(
-            "pattern",
-            { id: "brickPat", width: 48, height: 24, patternUnits: "userSpaceOnUse" },
-            h("rect", { width: 48, height: 24, fill: "#b25a37" }),
-            h("rect", { x: 1, y: 1, width: 22, height: 10, fill: "#c16742" }),
-            h("rect", { x: 25, y: 1, width: 22, height: 10, fill: "#a85230" }),
-            h("rect", { x: 0, y: 13, width: 10, height: 10, fill: "#a85230" }),
-            h("rect", { x: 12, y: 13, width: 22, height: 10, fill: "#c16742" }),
-            h("rect", { x: 36, y: 13, width: 12, height: 10, fill: "#b85f3b" }),
-            h("path", { d: "M0 12h48M0 24h48M24 0v12M11 12v12M35 12v12", stroke: "#75371f", strokeWidth: 1.5 })
-          ),
-          h(
-            "pattern",
-            { id: "woodFloorPat", width: 90, height: 26, patternUnits: "userSpaceOnUse" },
-            h("rect", { width: 90, height: 26, fill: "#e6c38a" }),
-            h("rect", { x: 0, y: 1, width: 44, height: 11, fill: "#ebd09e" }),
-            h("rect", { x: 45, y: 1, width: 45, height: 11, fill: "#e1bc80" }),
-            h("rect", { x: 0, y: 14, width: 22, height: 11, fill: "#dfba7c" }),
-            h("rect", { x: 23, y: 14, width: 44, height: 11, fill: "#ebd09e" }),
-            h("rect", { x: 68, y: 14, width: 22, height: 11, fill: "#e4c085" }),
-            h("path", { d: "M0 12.5h90M0 25.5h90M44.5 0v12.5M22.5 12.5v13M67.5 12.5v13", stroke: "#c49c62", strokeWidth: 1.2 })
-          )
-        ),
-
-        h("rect", { x: 0, y: 0, width: 360, height: 295, fill: "url(#brickPat)" }),
-        h("rect", { x: 0, y: 290, width: 360, height: 350, fill: "url(#woodFloorPat)" }),
-        h("rect", { x: 0, y: 288, width: 360, height: 6, fill: "#b68c52" }),
-
-        h("path", {
-          d: "M 34 290 L 34 185 A 146 135 0 0 1 326 185 L 326 290 Z",
-          fill: "#f5e7c9",
-          stroke: "#4a2e1b",
-          strokeWidth: 3
-        }),
-        h("path", {
-          d: "M 54 290 L 54 190 A 126 116 0 0 1 306 190 L 306 290",
-          fill: "none",
-          stroke: "#e2cea6",
-          strokeWidth: 10
-        }),
-        h("path", {
-          d: "M 22 200 A 158 148 0 0 1 338 200",
-          fill: "none",
-          stroke: "#984829",
-          strokeWidth: 22
-        }),
-        h("path", {
-          d: "M 22 200 A 158 148 0 0 1 338 200",
-          fill: "none",
-          stroke: "#4a2e1b",
-          strokeWidth: 2.5
-        }),
-        h("polygon", {
-          points: "163,46 197,46 192,86 168,86",
-          fill: "#e7cfa0",
-          stroke: "#4a2e1b",
-          strokeWidth: 2.5
-        }),
-        h("path", { d: "M180 54v24M172 62h16", stroke: "#9e7340", strokeWidth: 3 }),
-
-        h("rect", { x: 14, y: 176, width: 34, height: 112, fill: "#e6d4b3", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 10, y: 168, width: 42, height: 10, fill: "#d5be96", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 10, y: 284, width: 42, height: 10, fill: "#d5be96", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 22, y: 136, width: 18, height: 22, rx: 3, fill: "#ffb833", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("polygon", { points: "19,136 43,136 37,128 25,128", fill: "#6e472b", stroke: "#4a2e1b", strokeWidth: 2 }),
-
-        h("rect", { x: 312, y: 176, width: 34, height: 112, fill: "#e6d4b3", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 308, y: 168, width: 42, height: 10, fill: "#d5be96", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 308, y: 284, width: 42, height: 10, fill: "#d5be96", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 320, y: 136, width: 18, height: 22, rx: 3, fill: "#ffb833", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("polygon", { points: "317,136 341,136 335,128 323,128", fill: "#6e472b", stroke: "#4a2e1b", strokeWidth: 2 }),
-
-        h("rect", { x: 175, y: 164, width: 10, height: 64, fill: "#8c4a27", stroke: "#4a2e1b", strokeWidth: 2 }),
-        h("rect", { x: 158, y: 180, width: 44, height: 10, fill: "#8c4a27", stroke: "#4a2e1b", strokeWidth: 2 }),
-        h("rect", { x: 178, y: 182, width: 4, height: 22, fill: "#f2d2b1" }),
-
-        h("rect", { x: 64, y: 290, width: 232, height: 9, fill: "#d9bd8c", stroke: "#4a2e1b", strokeWidth: 2 }),
-        h("rect", { x: 76, y: 236, width: 208, height: 54, fill: "#b07343", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 72, y: 231, width: 216, height: 8, fill: "#cfa06c", stroke: "#4a2e1b", strokeWidth: 2.5 }),
-        h("rect", { x: 92, y: 248, width: 176, height: 32, fill: "#9e6336", stroke: "#4a2e1b", strokeWidth: 2 }),
-
-        [86, 100, 114, 246, 260, 274].map((cx) =>
-          h(
-            "g",
-            { key: cx },
-            h("rect", { x: cx - 3, y: 213, width: 6, height: 18, fill: "#fffdf5", stroke: "#4a2e1b", strokeWidth: 1.5 }),
-            h("ellipse", { cx, cy: 208, rx: 2.5, ry: 4, fill: "#ffb71b" })
-          )
-        ),
-
-        showAdventItems &&
-          h(
-            "g",
-            null,
-            h("rect", { x: 42, y: 274, width: 12, height: 16, fill: "#6e3d20", stroke: "#4a2e1b", strokeWidth: 2 }),
-            h("polygon", { points: "48,194 16,238 80,238", fill: "#2e6b3e", stroke: "#4a2e1b", strokeWidth: 2 }),
-            h("polygon", { points: "48,216 12,262 84,262", fill: "#387d4a", stroke: "#4a2e1b", strokeWidth: 2 }),
-            h("polygon", { points: "48,236 10,278 86,278", fill: "#2e6b3e", stroke: "#4a2e1b", strokeWidth: 2 }),
-            h("polygon", {
-              points: "48,183 51,191 59,191 52,196 55,204 48,199 41,204 44,196 37,191 45,191",
-              fill: "#ffd23f",
-              stroke: "#4a2e1b",
-              strokeWidth: 1.5
-            }),
-            h("circle", { cx: 38, cy: 230, r: 3, fill: "#e0483e" }),
-            h("circle", { cx: 56, cy: 234, r: 3, fill: "#ffd23f" }),
-            h("circle", { cx: 32, cy: 254, r: 3, fill: "#5ca4ea" }),
-            h("circle", { cx: 60, cy: 256, r: 3, fill: "#e0483e" }),
-            h("circle", { cx: 46, cy: 268, r: 3, fill: "#ffd23f" }),
-
-            h("ellipse", { cx: 180, cy: 292, rx: 32, ry: 11, fill: "#2f6e3f", stroke: "#4a2e1b", strokeWidth: 2 }),
-            h("rect", { x: 163, y: 274, width: 6, height: 16, fill: "#8c52a8", stroke: "#4a2e1b", strokeWidth: 1.5 }),
-            h("rect", { x: 173, y: 271, width: 6, height: 19, fill: "#e57ea8", stroke: "#4a2e1b", strokeWidth: 1.5 }),
-            h("rect", { x: 183, y: 269, width: 6, height: 21, fill: "#7a4496", stroke: "#4a2e1b", strokeWidth: 1.5 }),
-            h("rect", { x: 193, y: 274, width: 6, height: 16, fill: "#9b64b5", stroke: "#4a2e1b", strokeWidth: 1.5 }),
-            h("ellipse", { cx: 186, cy: 264, rx: 2.5, ry: 4, fill: "#ffb71b" }),
-            h("ellipse", { cx: 196, cy: 269, rx: 2.5, ry: 4, fill: "#ffb71b" })
-          ),
-
-        showEasterItems &&
-          h(
-            "g",
-            null,
-            h("ellipse", { cx: 180, cy: 292, rx: 34, ry: 11, fill: "#4b8c58", stroke: "#4a2e1b", strokeWidth: 2 }),
-            h("circle", { cx: 166, cy: 288, r: 4, fill: "#fff7cc" }),
-            h("circle", { cx: 180, cy: 286, r: 4.5, fill: "#ffd166" }),
-            h("circle", { cx: 194, cy: 288, r: 4, fill: "#fff7cc" })
-          )
-      );
-    }
-
-    function PixelAvatar({ equipped, colors, size = 56 }) {
-      const hair = equipped?.hair || "hair_none";
-      const top = equipped?.top || "top_tank";
-      const bottom = equipped?.bottom || "bottom_shorts";
-      const prop = equipped?.prop || "prop_none";
-
-      return h(
-        "svg",
-        {
-          width: size,
-          height: size,
-          viewBox: "0 0 24 24",
-          shapeRendering: "crispEdges",
-          style: { display: "block" }
-        },
-        h("rect", { x: 7, y: 4, width: 10, height: 8, fill: "#f7d4b2", stroke: "#3b2618", strokeWidth: "1" }),
-        hair === "hair_short" &&
-          h("path", {
-            d: "M6 3h12v4h-2V5H8v2H6V3zm0 4h2v3H6V7zm10 0h2v3h-2V7z",
-            fill: colors?.hair || "#3b2618"
+        { width: 44, height: 52, viewBox: "0 0 22 26", style: { imageRendering: "pixelated" } },
+        hasHalo &&
+          React.createElement("rect", {
+            x: 6,
+            y: 1,
+            width: 10,
+            height: 2,
+            fill: "#facc15"
           }),
-        hair === "hair_cap" &&
-          h("path", {
-            d: "M6 2h12v3H6V2zm-1 3h15v2H5V5z",
-            fill: colors?.hair || "#5c80bc",
-            stroke: "#3b2618",
-            strokeWidth: "0.8"
+        React.createElement("rect", { x: 7, y: 4, width: 8, height: 7, fill: "#fcd34d" }),
+        React.createElement("rect", { x: 8, y: 7, width: 2, height: 2, fill: "#1e293b" }),
+        React.createElement("rect", { x: 12, y: 7, width: 2, height: 2, fill: "#1e293b" }),
+        React.createElement("rect", {
+          x: 6,
+          y: 11,
+          width: 10,
+          height: 9,
+          fill: outfitColor,
+          stroke: "#1e293b",
+          strokeWidth: 1
+        }),
+        hasRosary &&
+          React.createElement("rect", {
+            x: 10,
+            y: 13,
+            width: 2,
+            height: 4,
+            fill: "#16a34a"
           }),
-        h("rect", { x: 9, y: 7, width: 1.5, height: 2, fill: "#3b2618" }),
-        h("rect", { x: 13.5, y: 7, width: 1.5, height: 2, fill: "#3b2618" }),
-        h("rect", { x: 11, y: 10, width: 2, height: 1, fill: "#b35c38" }),
-        top === "top_tank" &&
-          h("path", {
-            d: "M8 12h2v2h4v-2h2v6H8v-6z",
-            fill: colors?.top || "#e8d8b5",
-            stroke: "#3b2618",
-            strokeWidth: "1"
-          }),
-        top === "top_alb" &&
-          h("path", {
-            d: "M7 12h10v8H7v-8z",
-            fill: colors?.top || "#fffdf7",
-            stroke: "#3b2618",
-            strokeWidth: "1"
-          }),
-        top === "top_hoodie" &&
-          h("path", {
-            d: "M6 12h12v6H6v-6zm5 1h2v4h-2v-4z",
-            fill: colors?.top || "#c95b48",
-            stroke: "#3b2618",
-            strokeWidth: "1"
-          }),
-        bottom === "bottom_shorts" &&
-          h(
-            "g",
-            null,
-            h("rect", { x: 8, y: 18, width: 3.5, height: 3, fill: colors?.bottom || "#3b2618" }),
-            h("rect", { x: 12.5, y: 18, width: 3.5, height: 3, fill: colors?.bottom || "#3b2618" })
-          ),
-        bottom === "bottom_pants" &&
-          h(
-            "g",
-            null,
-            h("rect", { x: 8, y: 18, width: 3.5, height: 5, fill: colors?.bottom || "#5c80bc" }),
-            h("rect", { x: 12.5, y: 18, width: 3.5, height: 5, fill: colors?.bottom || "#5c80bc" })
-          ),
-        prop === "prop_rosary" &&
-          h("circle", { cx: 18.5, cy: 15, r: 2.2, fill: colors?.prop || "#d4961d", stroke: "#3b2618", strokeWidth: "0.8" }),
-        prop === "prop_bible" &&
-          h("rect", { x: 16.5, y: 13, width: 4.5, height: 5.5, fill: colors?.prop || "#8c472b", stroke: "#3b2618", strokeWidth: "0.8" })
+        React.createElement("rect", { x: 7, y: 20, width: 3, height: 4, fill: "#334155" }),
+        React.createElement("rect", { x: 12, y: 20, width: 3, height: 4, fill: "#334155" }),
+        isMe &&
+          React.createElement("rect", {
+            x: 9,
+            y: 24,
+            width: 4,
+            height: 2,
+            fill: "#eab308"
+          })
       );
     }
 
     function App() {
-      const [state, setState] = useState(() => DataStore.load());
       const [tab, setTab] = useState("sanctuary");
-      const [showLoading, setShowLoading] = useState(true);
-      const [modal, setModal] = useState(null);
-      const [missionMode, setMissionMode] = useState("missions");
-      const [attendanceFilter, setAttendanceFilter] = useState("present");
-      const [wardrobeSlot, setWardrobeSlot] = useState("hair");
-      const [verseRef, setVerseRef] = useState("");
-      const [verseText, setVerseText] = useState("");
-
-      const [showOnboarding, setShowOnboarding] = useState(false);
-      const [draftName, setDraftName] = useState("");
-      const [draftBaptismal, setDraftBaptismal] = useState("");
-      const [draftFeast, setDraftFeast] = useState("");
-      const [draftRole, setDraftRole] = useState("학생");
-
-      const [secretTapCount, setSecretTapCount] = useState(0);
-      const [showPinPrompt, setShowPinPrompt] = useState(false);
+      const [toast, setToast] = useState("");
+      const [appState, setAppState] = useState(() => normalizeState(DEFAULT_STATE));
+      const [myProfile, setMyProfile] = useState(() => {
+        try {
+          const saved = localStorage.getItem("hayang_my_profile_v1");
+          if (saved) return { ...createDefaultStudent(DEVICE_ID), ...JSON.parse(saved), id: DEVICE_ID };
+        } catch {}
+        return createDefaultStudent(DEVICE_ID);
+      });
       const [pinInput, setPinInput] = useState("");
       const [adminUnlocked, setAdminUnlocked] = useState(false);
-      const [selectedStudentId, setSelectedStudentId] = useState(DEVICE_ID);
-
+      const [footerTapCount, setFooterTapCount] = useState(0);
       const [newMissionTitle, setNewMissionTitle] = useState("");
       const [newMissionGrace, setNewMissionGrace] = useState(1);
-      const [newMissionCoins, setNewMissionCoins] = useState(10);
-      const [newItemName, setNewItemName] = useState("");
-      const [newItemSlot, setNewItemSlot] = useState("top");
-      const [newItemStyle, setNewItemStyle] = useState("hoodie");
-      const [newItemPrice, setNewItemPrice] = useState(20);
-      const [bgUrlInput, setBgUrlInput] = useState(() => DataStore.load().backgroundPhoto || "");
-      const [songsText, setSongsText] = useState(() => DataStore.load().adminConfig.songs.join("\n"));
-
-      const longPressTimer = useRef(null);
+      const [newMissionCoin, setNewMissionCoin] = useState(20);
       const stageRef = useRef(null);
-      const isRemoteApplying = useRef(false);
 
-      useEffect(() => {
-        DataStore.save(state);
-        if (isRemoteApplying.current) {
-          isRemoteApplying.current = false;
-          return;
-        }
-        SupabaseSync.pushSharedState(state);
-      }, [state]);
+      const showToast = (msg) => {
+        setToast(msg);
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => setToast(""), 2400);
+      };
+
+      const buildMergedState = (baseState, profile) => {
+        const cleanProfile = { ...profile, id: DEVICE_ID, updatedAt: Date.now() };
+        localStorage.setItem("hayang_my_profile_v1", JSON.stringify(cleanProfile));
+        const others = (baseState.students || []).filter((s) => s.id !== DEVICE_ID);
+        const students = cleanProfile.name && cleanProfile.name.trim() ? [...others, cleanProfile] : others;
+        return { ...baseState, students };
+      };
 
       useEffect(() => {
         let active = true;
-        const pullRemote = async () => {
+        const pull = async () => {
           const remote = await SupabaseSync.fetchSharedState();
           if (!active || !remote) return;
-          isRemoteApplying.current = true;
-          setState(remote);
+          setAppState((prev) => {
+            const myRemote = (remote.students || []).find((s) => s.id === DEVICE_ID);
+            if (myRemote) {
+              setMyProfile((cur) => ({ ...cur, ...myRemote, id: DEVICE_ID }));
+            }
+            const others = (remote.students || []).filter((s) => s.id !== DEVICE_ID);
+            const meIncluded =
+              myProfile.name && myProfile.name.trim()
+                ? [...others, { ...myProfile, id: DEVICE_ID }]
+                : others;
+            return {
+              ...prev,
+              adminConfig: remote.adminConfig,
+              backgroundPhoto: remote.backgroundPhoto,
+              missions: remote.missions,
+              wardrobeItems: remote.wardrobeItems,
+              students: meIncluded
+            };
+          });
         };
-        pullRemote();
-        const interval = setInterval(pullRemote, 3000);
+        pull();
+        const timer = window.setInterval(pull, 3000);
         return () => {
           active = false;
-          clearInterval(interval);
+          window.clearInterval(timer);
         };
-      }, []);
+      }, [myProfile]);
 
-      useEffect(() => {
-        const t = setTimeout(() => {
-          setShowLoading(false);
-          const me = state.students.find((s) => s.id === DEVICE_ID);
-          if (!me || (!me.profileCompleted && !me.name)) {
-            setShowOnboarding(true);
-          }
-        }, 900);
-        return () => clearTimeout(t);
-      }, []);
-
-      const currentUser = state.students.find((s) => s.id === DEVICE_ID) || {
-        id: DEVICE_ID,
-        isCurrentUser: true,
-        profileCompleted: false,
-        name: "",
-        baptismalName: "",
-        feastDay: "",
-        role: "학생",
-        attended: false,
-        online: true,
-        graceCount: 0,
-        coins: 15,
-        completedMissions: [],
-        pos: { x: 50, y: 74 },
-        sacraments: { baptism: false, confession: false, eucharist: false, confirmation: false }
+      const syncNow = async (nextState) => {
+        setAppState(nextState);
+        await SupabaseSync.pushSharedState(nextState);
       };
 
-      const otherFriends = state.students.filter((s) => s.id !== DEVICE_ID && (s.profileCompleted || s.name));
-      const hasEnteredSanctuary = !!(currentUser.profileCompleted || (currentUser.name && currentUser.name.trim()));
-
-      const saveInitialProfile = (e) => {
-        e.preventDefault();
-        if (!draftName.trim()) {
-          alert("이름을 입력해 주세요.");
+      const handleStageClick = async (e) => {
+        if (!myProfile.name || !myProfile.name.trim()) {
+          showToast("먼저 마이페이지에서 이름을 입력해 주세요!");
+          setTab("mypage");
           return;
         }
-        const newMe = {
-          ...currentUser,
-          id: DEVICE_ID,
-          isCurrentUser: true,
-          name: draftName.trim(),
-          baptismalName: draftBaptismal.trim() || "세례명 미입력",
-          feastDay: draftFeast.trim() || "축일 미입력",
-          role: draftRole,
-          profileCompleted: true,
-          attended: true,
-          online: true,
-          equipped: state.equipped,
-          itemColors: state.itemColors
-        };
-        setState((prev) => {
-          const exists = prev.students.some((s) => s.id === DEVICE_ID);
-          const nextStudents = exists
-            ? prev.students.map((s) => (s.id === DEVICE_ID ? newMe : s))
-            : [...prev.students, newMe];
-          return { ...prev, students: nextStudents };
-        });
-        setShowOnboarding(false);
+        if (!stageRef.current) return;
+        const rect = stageRef.current.getBoundingClientRect();
+        const xPct = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.max(36, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+        const updatedProfile = { ...myProfile, x: Math.round(xPct), y: Math.round(yPct) };
+        setMyProfile(updatedProfile);
+        const nextState = buildMergedState(appState, updatedProfile);
+        await syncNow(nextState);
+      };
+
+      const saveProfile = async (e) => {
+        e.preventDefault();
+        if (!myProfile.name.trim()) {
+          showToast("이름을 입력해 주세요.");
+          return;
+        }
+        const nextState = buildMergedState(appState, myProfile);
+        await syncNow(nextState);
+        showToast("프로필이 저장되고 성전에 반영되었습니다!");
         setTab("sanctuary");
       };
 
-      const moveCharacterToClientPoint = (clientX, clientY) => {
-        if (!stageRef.current || !hasEnteredSanctuary) return;
-        const rect = stageRef.current.getBoundingClientRect();
-        const relX = ((clientX - rect.left) / rect.width) * 100;
-        const relY = ((clientY - rect.top) / rect.height) * 100;
-        const clampedX = Math.max(12, Math.min(88, relX));
-        const clampedY = Math.max(50, Math.min(92, relY));
-        setState((prev) => ({
-          ...prev,
-          students: prev.students.map((st) =>
-            st.id === DEVICE_ID ? { ...st, pos: { x: Math.round(clampedX), y: Math.round(clampedY) } } : st
-          )
-        }));
-      };
-
-      const handleStagePointerDown = (e) => {
-        if (
-          e.target.closest(".char-entity") ||
-          e.target.closest(".cross-hitbox") ||
-          e.target.closest(".liturgy-plaque") ||
-          e.target.closest(".sanctuary-hud") ||
-          e.target.closest(".empty-sanctuary-banner")
-        ) {
+      const checkAttendance = async () => {
+        if (!myProfile.name.trim()) {
+          showToast("먼저 이름을 입력해 주세요.");
+          setTab("mypage");
           return;
         }
-        const pt = e.touches ? e.touches[0] : e;
-        moveCharacterToClientPoint(pt.clientX, pt.clientY);
-        clearTimeout(longPressTimer.current);
-        longPressTimer.current = setTimeout(() => {
-          moveCharacterToClientPoint(pt.clientX, pt.clientY);
-        }, 350);
-      };
-
-      const handleStagePointerUp = () => {
-        clearTimeout(longPressTimer.current);
-      };
-
-      const adminToggleStudentAttendance = (studentId) => {
-        setState((prev) => ({
-          ...prev,
-          students: prev.students.map((st) =>
-            st.id === studentId ? { ...st, attended: !st.attended } : st
-          )
-        }));
-      };
-
-      const adminToggleStudentMission = (studentId, mission) => {
-        setState((prev) => ({
-          ...prev,
-          students: prev.students.map((st) => {
-            if (st.id !== studentId) return st;
-            const alreadyDone = (st.completedMissions || []).includes(mission.id);
-            if (alreadyDone) {
-              return {
-                ...st,
-                graceCount: Math.max(0, st.graceCount - Number(mission.grace || 0)),
-                coins: Math.max(0, st.coins - Number(mission.coins || 0)),
-                completedMissions: (st.completedMissions || []).filter((id) => id !== mission.id)
-              };
-            }
-            return {
-              ...st,
-              graceCount: st.graceCount + Number(mission.grace || 0),
-              coins: st.coins + Number(mission.coins || 0),
-              completedMissions: [...(st.completedMissions || []), mission.id]
-            };
-          })
-        }));
-      };
-
-      const handleWardrobeAction = (item) => {
-        setState((prev) => {
-          const me = prev.students.find((s) => s.id === DEVICE_ID);
-          if (!me) return prev;
-          const owned = prev.ownedItems.includes(item.id);
-          if (!owned) {
-            if (me.coins < item.price) return prev;
-            const nextEquipped = { ...prev.equipped, [item.slot]: item.id };
-            return {
-              ...prev,
-              students: prev.students.map((st) =>
-                st.id === DEVICE_ID ? { ...st, coins: st.coins - item.price, equipped: nextEquipped } : st
-              ),
-              ownedItems: [...prev.ownedItems, item.id],
-              equipped: nextEquipped
-            };
-          }
-          const nextEquipped = { ...prev.equipped, [item.slot]: item.id };
-          return {
-            ...prev,
-            students: prev.students.map((st) =>
-              st.id === DEVICE_ID ? { ...st, equipped: nextEquipped } : st
-            ),
-            equipped: nextEquipped
-          };
-        });
-      };
-
-      const selectSlotColor = (color) => {
-        setState((prev) => {
-          const nextColors = { ...prev.itemColors, [wardrobeSlot]: color };
-          return {
-            ...prev,
-            students: prev.students.map((st) =>
-              st.id === DEVICE_ID ? { ...st, itemColors: nextColors } : st
-            ),
-            itemColors: nextColors
-          };
-        });
-      };
-
-      const updateCurrentUserField = (field, value) => {
-        setState((prev) => {
-          const exists = prev.students.some((s) => s.id === DEVICE_ID);
-          if (!exists) {
-            return {
-              ...prev,
-              students: [
-                ...prev.students,
-                { ...currentUser, [field]: value, profileCompleted: true }
-              ]
-            };
-          }
-          return {
-            ...prev,
-            students: prev.students.map((st) =>
-              st.id === DEVICE_ID ? { ...st, [field]: value, profileCompleted: true } : st
-            )
-          };
-        });
-      };
-
-      const toggleSacrament = (key) => {
-        setState((prev) => ({
-          ...prev,
-          students: prev.students.map((st) =>
-            st.id === DEVICE_ID
-              ? {
-                  ...st,
-                  sacraments: {
-                    ...st.sacraments,
-                    [key]: !st.sacraments[key]
-                  }
-                }
-              : st
-          )
-        }));
-      };
-
-      const addVerse = (e) => {
-        e.preventDefault();
-        if (!verseText.trim()) return;
-        const newVerse = {
-          id: "v_" + Date.now(),
-          ref: verseRef.trim() || "성경 구절",
-          text: verseText.trim()
+        const today = new Date().toISOString().slice(0, 10);
+        if (myProfile.lastAttendanceDate === today) {
+          showToast("오늘 출석은 이미 완료되었습니다!");
+          return;
+        }
+        const updated = {
+          ...myProfile,
+          attendanceCount: (myProfile.attendanceCount || 0) + 1,
+          lastAttendanceDate: today,
+          graceCount: (myProfile.graceCount || 0) + 1,
+          coins: (myProfile.coins || 0) + 20
         };
-        setState((prev) => ({ ...prev, verses: [newVerse, ...prev.verses] }));
-        setVerseRef("");
-        setVerseText("");
+        setMyProfile(updated);
+        await syncNow(buildMergedState(appState, updated));
+        showToast("주일 출석 완료! 은총표 +1, 코인 +20");
       };
 
-      const deleteVerse = (id) => {
-        setState((prev) => ({
-          ...prev,
-          verses: prev.verses.filter((v) => v.id !== id)
-        }));
+      const completeMission = async (mission) => {
+        if (!myProfile.name.trim()) {
+          showToast("먼저 이름을 입력해 주세요.");
+          setTab("mypage");
+          return;
+        }
+        const done = myProfile.completedMissions || [];
+        if (done.includes(mission.id)) {
+          showToast("이미 완료한 미션입니다.");
+          return;
+        }
+        const updated = {
+          ...myProfile,
+          completedMissions: [...done, mission.id],
+          graceCount: (myProfile.graceCount || 0) + Number(mission.rewardGrace || 1),
+          coins: (myProfile.coins || 0) + Number(mission.rewardCoin || 20)
+        };
+        setMyProfile(updated);
+        await syncNow(buildMergedState(appState, updated));
+        showToast(`미션 달성! 은총표 +${mission.rewardGrace}, 코인 +${mission.rewardCoin}`);
       };
 
-      const handleSecretFooterTap = () => {
-        if (adminUnlocked) return;
-        const next = secretTapCount + 1;
+      const handleWardrobeAction = async (item) => {
+        const owned = myProfile.ownedItems || ["w_alb"];
+        if (!owned.includes(item.id)) {
+          if ((myProfile.coins || 0) < item.price) {
+            showToast("코인이 부족합니다.");
+            return;
+          }
+          const bought = {
+            ...myProfile,
+            coins: myProfile.coins - item.price,
+            ownedItems: [...owned, item.id],
+            ...(item.category === "outfit" ? { equippedOutfit: item.id, outfitColor: item.color } : { equippedAcc: item.id })
+          };
+          setMyProfile(bought);
+          await syncNow(buildMergedState(appState, bought));
+          showToast(`${item.name} 구매 및 착용 완료!`);
+          return;
+        }
+        const equipped = {
+          ...myProfile,
+          ...(item.category === "outfit" ? { equippedOutfit: item.id, outfitColor: item.color } : { equippedAcc: myProfile.equippedAcc === item.id ? "" : item.id })
+        };
+        setMyProfile(equipped);
+        await syncNow(buildMergedState(appState, equipped));
+        showToast("착용 상태가 변경되었습니다.");
+      };
+
+      const activeStudents = useMemo(() => {
+        const map = new Map();
+        (appState.students || []).forEach((s) => {
+          if (s && s.id) map.set(s.id, s);
+        });
+        if (myProfile.name && myProfile.name.trim()) {
+          map.set(DEVICE_ID, { ...myProfile, id: DEVICE_ID });
+        }
+        return Array.from(map.values());
+      }, [appState.students, myProfile]);
+
+      const handleFooterTap = () => {
+        const next = footerTapCount + 1;
+        setFooterTapCount(next);
         if (next >= 5) {
-          setSecretTapCount(0);
-          setShowPinPrompt(true);
-        } else {
-          setSecretTapCount(next);
+          setFooterTapCount(0);
+          setTab("admin");
+          showToast("관리자 스튜디오 진입 화면으로 이동했습니다.");
         }
       };
 
-      const handleAdminUnlock = (e) => {
-        e.preventDefault();
-        if (pinInput.trim() === ADMIN_PIN) {
-          setAdminUnlocked(true);
-          setShowPinPrompt(false);
-          setPinInput("");
-          setSongsText(state.adminConfig.songs.join("\n"));
-          setBgUrlInput(state.backgroundPhoto || "");
-        } else {
-          setPinInput("");
-          alert("관리자 비밀번호가 일치하지 않습니다.");
-        }
-      };
-
-      const handlePhotoFileChange = (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = String(reader.result || "");
-          setBgUrlInput(dataUrl);
-          setState((prev) => ({ ...prev, backgroundPhoto: dataUrl }));
-        };
-        reader.readAsDataURL(file);
-      };
-
-      const applyPhotoUrl = () => {
-        setState((prev) => ({ ...prev, backgroundPhoto: bgUrlInput.trim() }));
-        alert("배경화면이 적용되었습니다.");
-      };
-
-      const clearPhotoBackground = () => {
-        setBgUrlInput("");
-        setState((prev) => ({ ...prev, backgroundPhoto: "" }));
-      };
-
-      const handleSelectSundayPreset = (sundayDate) => {
-        const found = WEEKLY_LITURGY_DB.find((item) => item.sundayDate === sundayDate);
-        if (!found) return;
-        setState((prev) => ({
-          ...prev,
-          adminConfig: {
-            ...prev.adminConfig,
-            autoLiturgy: false,
-            selectedSundayDate: found.sundayDate,
-            theme: found.theme,
-            dateLabel: found.dateLabel,
-            season: found.season,
-            note: found.note,
-            firstReading: found.firstReading,
-            gospel: found.gospel,
-            songs: found.songs
-          }
-        }));
-        setSongsText(found.songs.join("\n"));
-      };
-
-      const restoreAutoSundayLiturgy = () => {
-        const latest = getAutoSundayLiturgy();
-        setState((prev) => ({
-          ...prev,
-          adminConfig: {
-            ...prev.adminConfig,
-            autoLiturgy: true,
-            selectedSundayDate: latest.sundayDate,
-            theme: latest.theme,
-            dateLabel: latest.dateLabel,
-            season: latest.season,
-            note: latest.note,
-            firstReading: latest.firstReading,
-            gospel: latest.gospel,
-            songs: latest.songs
-          }
-        }));
-        setSongsText(latest.songs.join("\n"));
-      };
-
-      const saveSongsConfig = () => {
-        const lines = songsText
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        setState((prev) => ({
-          ...prev,
-          adminConfig: { ...prev.adminConfig, autoLiturgy: false, songs: lines.length ? lines : prev.adminConfig.songs }
-        }));
-        alert("성가 목록이 저장되었습니다.");
-      };
-
-      const addCustomMission = (e) => {
+      const addMissionByAdmin = async (e) => {
         e.preventDefault();
         if (!newMissionTitle.trim()) return;
-        const mission = {
-          id: "m_" + Date.now(),
-          title: newMissionTitle.trim(),
-          grace: Math.max(0, Number(newMissionGrace) || 0),
-          coins: Math.max(0, Number(newMissionCoins) || 0)
-        };
-        setState((prev) => ({ ...prev, missions: [...prev.missions, mission] }));
+        const nextMissions = [
+          ...appState.missions,
+          {
+            id: "m_" + Date.now(),
+            title: newMissionTitle.trim(),
+            rewardGrace: Number(newMissionGrace) || 1,
+            rewardCoin: Number(newMissionCoin) || 20
+          }
+        ];
         setNewMissionTitle("");
+        await syncNow({ ...appState, missions: nextMissions });
+        showToast("새 미션이 추가되었습니다.");
       };
 
-      const deleteMission = (id) => {
-        setState((prev) => ({
-          ...prev,
-          missions: prev.missions.filter((m) => m.id !== id)
-        }));
-      };
-
-      const addCustomWardrobeItem = (e) => {
-        e.preventDefault();
-        if (!newItemName.trim()) return;
-        const item = {
-          id: "custom_" + Date.now(),
-          slot: newItemSlot,
-          name: newItemName.trim(),
-          style: newItemStyle,
-          price: Math.max(0, Number(newItemPrice) || 0)
-        };
-        setState((prev) => ({
-          ...prev,
-          wardrobeItems: [...prev.wardrobeItems, item]
-        }));
-        setNewItemName("");
-      };
-
-      const resetAllToDefault = () => {
-        if (!confirm("모든 설정과 데이터가 초기값으로 돌아갑니다. 진행할까요?")) return;
-        localStorage.removeItem(STORAGE_KEY);
-        setState(DEFAULT_STATE);
-        setSongsText(DEFAULT_STATE.adminConfig.songs.join("\n"));
-        setBgUrlInput("");
-      };
-
-      const onlineCount = otherFriends.filter((f) => f.online).length;
-      const liturgy = state.adminConfig;
-      const managedStudent = state.students.find((s) => s.id === selectedStudentId) || currentUser;
-
-      const SACRAMENT_LABELS = [
-        { key: "baptism", label: "세례성사" },
-        { key: "confession", label: "고해성사" },
-        { key: "eucharist", label: "성체성사(첫영성체)" },
-        { key: "confirmation", label: "견진성사" }
-      ];
-
-      return h(
+      return React.createElement(
         "div",
         { className: "app-shell" },
-        showLoading &&
-          h(
+        toast && React.createElement("div", { className: "toast" }, toast),
+        React.createElement(
+          "header",
+          { className: "topbar" },
+          React.createElement(
             "div",
-            { className: "loading-screen" },
-            h(
-              "div",
-              { className: "loading-card" },
-              h("div", { className: "loading-parish" }, "⛪ 하양성당 주일학교"),
-              h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 76 }),
-              h("h1", null, "성전을 준비하고 있어요"),
-              h("p", null, "성전과 개인정보 설정을\n불러오고 있어요."),
-              h(
-                "button",
-                { className: "pixel-btn primary", onClick: () => setShowLoading(false) },
-                "시작하기"
-              )
-            )
+            null,
+            React.createElement("div", { className: "topbar-title" }, "하양성당 주일학교"),
+            React.createElement("div", { className: "topbar-sub" }, appState.adminConfig.liturgyTitle)
           ),
-
-        tab !== "sanctuary" &&
-          h(
-            "header",
-            { className: "sub-top-bar" },
-            h("button", { className: "hud-pill", onClick: () => setModal({ type: "friends" }) }, `👥 ${onlineCount}`),
-            h(
-              "div",
-              { style: { display: "flex", gap: 6 } },
-              h("div", { className: "hud-pill" }, `✝️ ${currentUser.graceCount}`),
-              h("div", { className: "hud-pill" }, `🪙 ${currentUser.coins}`)
-            )
-          ),
-
-        h(
+          React.createElement(
+            "div",
+            { className: "stat-pill-group" },
+            React.createElement("span", { className: "stat-pill" }, `👥 ${activeStudents.length}`),
+            React.createElement("span", { className: "stat-pill" }, `✝️ ${myProfile.graceCount || 0}`),
+            React.createElement("span", { className: "stat-pill" }, `🪙 ${myProfile.coins || 0}`)
+          )
+        ),
+        React.createElement(
           "main",
-          { className: "main-content " + (tab === "sanctuary" ? "no-scroll" : "") },
+          { className: "content-area" },
           tab === "sanctuary" &&
-            h(
-              "div",
-              {
-                ref: stageRef,
-                className: "sanctuary-stage",
-                style: state.backgroundPhoto
-                  ? { backgroundImage: `url("${state.backgroundPhoto}")` }
-                  : undefined,
-                onMouseDown: handleStagePointerDown,
-                onMouseUp: handleStagePointerUp,
-                onTouchStart: handleStagePointerDown,
-                onTouchEnd: handleStagePointerUp
-              },
-              state.backgroundPhoto
-                ? h("div", { className: "sanctuary-photo-overlay" })
-                : h(SanctuaryBackgroundSVG, { theme: liturgy.theme }),
-
-              h(
+            React.createElement(
+              React.Fragment,
+              null,
+              React.createElement(
                 "div",
-                { className: "sanctuary-hud" },
-                h(
+                { className: "card" },
+                React.createElement("div", { className: "card-title" }, "오늘의 전례와 성가"),
+                React.createElement("div", { style: { fontSize: 13, fontWeight: 700, marginBottom: 4 } }, appState.adminConfig.hymnTitle),
+                React.createElement("div", { style: { fontSize: 12, color: "var(--ink-muted)" } }, appState.adminConfig.verseText)
+              ),
+              React.createElement(
+                "div",
+                { className: "card" },
+                React.createElement(
                   "div",
-                  { className: "hud-left-buttons" },
-                  h(
+                  { className: "card-title" },
+                  React.createElement("span", null, "성전 광장 (바닥을 탭해 이동)"),
+                  React.createElement(
                     "button",
-                    {
-                      className: "hud-square-btn",
-                      title: "성전에서 만난 친구",
-                      onClick: () => setModal({ type: "friends" })
-                    },
-                    "👥 ",
-                    onlineCount
-                  ),
-                  h(
-                    "button",
-                    {
-                      className: "hud-square-btn",
-                      title: "하양성당 주일학교 공지",
-                      onClick: () => setModal({ type: "notice" })
-                    },
-                    "✉️"
+                    { className: "btn btn-soft btn-sm", onClick: () => setTab("mypage") },
+                    myProfile.name ? "내 정보" : "정보 입력"
                   )
                 ),
-                h(
+                React.createElement(
                   "div",
-                  { className: "hud-currency-card" },
-                  h("div", { className: "currency-line" }, h("span", null, "✝️"), h("span", null, currentUser.graceCount)),
-                  h("div", { className: "currency-line" }, h("span", null, "🪙"), h("span", null, currentUser.coins))
+                  { ref: stageRef, className: "sanctuary-stage", onClick: handleStageClick },
+                  appState.backgroundPhoto &&
+                    React.createElement("img", { src: appState.backgroundPhoto, alt: "성전 배경", className: "sanctuary-bg-img" }),
+                  React.createElement("div", { className: "altar-banner" }, "✝️ 천주교 대구대교구 하양성당 성전"),
+                  activeStudents.length === 0 &&
+                    React.createElement(
+                      "div",
+                      {
+                        style: {
+                          position: "absolute",
+                          bottom: 16,
+                          left: "50%",
+                          transform: "translateX(-50%)",
+                          background: "rgba(255,255,255,0.92)",
+                          padding: "8px 14px",
+                          borderRadius: 12,
+                          fontSize: 12,
+                          fontWeight: 700,
+                          textAlign: "center",
+                          width: "86%"
+                        }
+                      },
+                      "현재 성전이 비어 있어요. 마이페이지에서 이름을 입력해 성전에 입장해 보세요!"
+                    ),
+                  activeStudents.map((st) => {
+                    const isMe = st.id === DEVICE_ID;
+                    return React.createElement(
+                      "div",
+                      {
+                        key: st.id,
+                        className: "char-token",
+                        style: { left: `${st.x || 50}%`, top: `${st.y || 68}%` }
+                      },
+                      React.createElement(PixelCharacter, { student: st, isMe }),
+                      React.createElement(
+                        "span",
+                        { className: `char-badge ${isMe ? "me" : ""}` },
+                        `${st.name}${st.baptismalName ? ` (${st.baptismalName})` : ""}`
+                      )
+                    );
+                  })
                 )
-              ),
-
-              h(
+              )
+            ),
+          tab === "missions" &&
+            React.createElement(
+              React.Fragment,
+              null,
+              React.createElement(
                 "div",
-                {
-                  className: "liturgy-plaque",
-                  onClick: () => setModal({ type: "liturgy" })
-                },
-                h("div", { className: "parish-row" }, "하양성당 주일학교"),
-                h("div", { className: "date-row" }, `✦ ${liturgy.dateLabel} ✦`),
-                h("div", { className: "season-row" }, liturgy.season),
-                h("div", { className: "note-row" }, liturgy.note)
-              ),
-
-              h("button", {
-                className: "cross-hitbox",
-                title: "십자가를 눌러 이번 주일 복음과 독서 보기",
-                onClick: () => setModal({ type: "liturgy" })
-              }),
-
-              otherFriends.map((friend) =>
-                h(
+                { className: "card" },
+                React.createElement("div", { className: "card-title" }, "주일 출석 체크"),
+                React.createElement(
                   "div",
-                  {
-                    key: friend.id,
-                    className: "char-entity",
-                    style: { left: (friend.pos?.x ?? 30) + "%", top: (friend.pos?.y ?? 70) + "%" },
-                    onClick: (e) => {
-                      e.stopPropagation();
-                      setModal({ type: "friendDetail", data: friend });
-                    }
-                  },
-                  h(PixelAvatar, {
-                    equipped: friend.equipped || state.equipped,
-                    colors: friend.itemColors || state.itemColors,
-                    size: 56
-                  }),
-                  h("div", { className: "char-nametag" }, `${friend.name} ${friend.baptismalName || ""}`.trim())
-                )
+                  { style: { fontSize: 12, color: "var(--ink-muted)", marginBottom: 10 } },
+                  `누적 출석: ${myProfile.attendanceCount || 0}회 · 출석 시 은총표 +1, 코인 +20`
+                ),
+                React.createElement("button", { className: "btn btn-primary", style: { width: "100%" }, onClick: checkAttendance }, "오늘 출석하기")
               ),
-
-              hasEnteredSanctuary
-                ? h(
+              React.createElement(
+                "div",
+                { className: "card" },
+                React.createElement("div", { className: "card-title" }, "은총표 미션"),
+                appState.missions.map((m) => {
+                  const done = (myProfile.completedMissions || []).includes(m.id);
+                  return React.createElement(
                     "div",
                     {
-                      className: "char-entity",
-                      style: { left: (currentUser.pos?.x ?? 50) + "%", top: (currentUser.pos?.y ?? 74) + "%" }
+                      key: m.id,
+                      style: {
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "8px 0",
+                        borderBottom: "1px solid var(--border)"
+                      }
                     },
-                    h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 60 }),
-                    h(
-                      "div",
-                      { className: "char-nametag" },
-                      `${currentUser.name} ${currentUser.baptismalName || ""}`.trim()
-                    )
-                  )
-                : h(
-                    "div",
-                    { className: "empty-sanctuary-banner pixel-box" },
-                    h(
+                    React.createElement(
                       "div",
                       null,
-                      h("div", { style: { fontWeight: 900, fontSize: 13 } }, "현재 성전이 비어 있어요"),
-                      h(
-                        "div",
-                        { style: { fontSize: 11.5, color: "var(--ink-soft)" } },
-                        "기본 개인정보를 먼저 입력해 주세요."
-                      )
+                      React.createElement("div", { style: { fontSize: 13, fontWeight: 700 } }, m.title),
+                      React.createElement("div", { style: { fontSize: 11, color: "var(--ink-muted)" } }, `보상: 은총표 +${m.rewardGrace} · 코인 +${m.rewardCoin}`)
                     ),
-                    h(
+                    React.createElement(
                       "button",
                       {
-                        type: "button",
-                        className: "pixel-btn primary",
-                        onClick: () => setShowOnboarding(true)
+                        className: `btn btn-sm ${done ? "btn-soft" : "btn-gold"}`,
+                        disabled: done,
+                        onClick: () => completeMission(m)
                       },
-                      "정보 입력"
+                      done ? "완료" : "달성"
                     )
-                  )
+                  );
+                })
+              )
             ),
-
-          tab === "missions" &&
-            h(
-              "div",
-              { className: "tab-page" },
-              h(
-                "div",
-                { className: "switch-row" },
-                h(
-                  "button",
-                  {
-                    className: "pixel-btn " + (missionMode === "missions" ? "active" : ""),
-                    onClick: () => setMissionMode("missions")
-                  },
-                  "은총표 미션"
-                ),
-                h(
-                  "button",
-                  {
-                    className: "pixel-btn " + (missionMode === "attendance" ? "active" : ""),
-                    onClick: () => setMissionMode("attendance")
-                  },
-                  "출석 현황"
-                )
-              ),
-
-              missionMode === "missions"
-                ? h(
-                    React.Fragment,
-                    null,
-                    h(
-                      "div",
-                      { className: "info-notice" },
-                      "⛪ 미사 참례와 전례 봉사(독서·복사·반주·해설·보편지향기도)는 주일학교 교사·신부님 확인 후 은총표와 코인이 적립됩니다."
-                    ),
-                    state.missions.map((m) => {
-                      const isDone = (currentUser.completedMissions || []).includes(m.id);
-                      return h(
-                        "div",
-                        { key: m.id, className: "mission-item pixel-box" },
-                        h(
-                          "div",
-                          null,
-                          h("div", { style: { fontWeight: 800, fontSize: 14 } }, m.title),
-                          h("div", { className: "mission-reward" }, `은총표 +${m.grace} · 코인 +${m.coins}`)
-                        ),
-                        h(
-                          "span",
-                          { className: "badge " + (isDone ? "done" : "todo") },
-                          isDone ? "교사 확인 완료" : "확인 대기"
-                        )
-                      );
-                    })
-                  )
-                : h(
-                    React.Fragment,
-                    null,
-                    h(
-                      "div",
-                      { style: { display: "flex", gap: 6 } },
-                      h(
-                        "button",
-                        {
-                          className: "pixel-btn " + (attendanceFilter === "present" ? "active" : ""),
-                          onClick: () => setAttendanceFilter("present")
-                        },
-                        `출석한 친구 (${state.students.filter((f) => f.attended).length})`
-                      ),
-                      h(
-                        "button",
-                        {
-                          className: "pixel-btn " + (attendanceFilter === "absent" ? "active" : ""),
-                          onClick: () => setAttendanceFilter("absent")
-                        },
-                        `안 한 친구 (${state.students.filter((f) => !f.attended).length})`
-                      )
-                    ),
-                    state.students
-                      .filter((f) => (attendanceFilter === "present" ? f.attended : !f.attended))
-                      .map((f) =>
-                        h(
-                          "div",
-                          { key: f.id, className: "friend-row pixel-box" },
-                          h(
-                            "div",
-                            null,
-                            h("div", { style: { fontWeight: 800 } }, `${f.name || "이름 미입력"} (${f.baptismalName || "-"})`),
-                            h("div", { style: { fontSize: 12, color: "var(--ink-soft)" } }, `${f.role} · 축일 ${f.feastDay || "-"}`)
-                          ),
-                          h(
-                            "span",
-                            { className: "badge " + (f.attended ? "done" : "todo") },
-                            f.attended ? "출석" : "미출석"
-                          )
-                        )
-                      )
-                  )
-            ),
-
           tab === "wardrobe" &&
-            h(
+            React.createElement(
               "div",
-              { className: "tab-page" },
-              h(
+              { className: "card" },
+              React.createElement("div", { className: "card-title" }, "캐릭터 옷장 & 색상"),
+              React.createElement("div", { style: { fontSize: 12, color: "var(--ink-muted)", marginBottom: 8 } }, "내 의상 색상 선택"),
+              React.createElement(
                 "div",
-                { className: "wardrobe-preview-box pixel-box" },
-                h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 84 }),
-                h(
-                  "div",
-                  { style: { flex: 1 } },
-                  h("div", { className: "section-title" }, "파츠 색상 지정"),
-                  h(
-                    "div",
-                    { style: { fontSize: 12, color: "var(--ink-soft)" } },
-                    `현재 선택 부위: ${{ hair: "헤어", top: "상의", bottom: "하의", prop: "소품" }[wardrobeSlot]}`
-                  ),
-                  h(
-                    "div",
-                    { className: "color-swatches" },
-                    COLOR_PALETTE.map((hex) =>
-                      h("button", {
-                        key: hex,
-                        className: "swatch-btn " + (state.itemColors[wardrobeSlot] === hex ? "selected" : ""),
-                        style: { background: hex },
-                        onClick: () => selectSlotColor(hex)
-                      })
-                    )
-                  )
-                )
-              ),
-              h(
-                "div",
-                { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 } },
-                [
-                  ["hair", "헤어"],
-                  ["top", "상의"],
-                  ["bottom", "하의"],
-                  ["prop", "소품"]
-                ].map(([slotKey, slotLabel]) =>
-                  h(
-                    "button",
-                    {
-                      key: slotKey,
-                      className: "pixel-btn " + (wardrobeSlot === slotKey ? "active" : ""),
-                      onClick: () => setWardrobeSlot(slotKey)
+                { style: { marginBottom: 12 } },
+                ["#f8fafc", "#1e3a5f", "#b83b4a", "#237a57", "#d97706", "#7c3aed"].map((hex) =>
+                  React.createElement("span", {
+                    key: hex,
+                    onClick: async () => {
+                      const next = { ...myProfile, outfitColor: hex };
+                      setMyProfile(next);
+                      await syncNow(buildMergedState(appState, next));
                     },
-                    slotLabel
-                  )
-                )
-              ),
-              h(
-                "div",
-                { className: "item-grid" },
-                state.wardrobeItems
-                  .filter((item) => item.slot === wardrobeSlot)
-                  .map((item) => {
-                    const owned = state.ownedItems.includes(item.id);
-                    const equippedHere = state.equipped[item.slot] === item.id;
-                    return h(
-                      "div",
-                      { key: item.id, className: "shop-card pixel-box" },
-                      h("div", { style: { fontWeight: 800, fontSize: 13 } }, item.name),
-                      h(
-                        "div",
-                        { style: { fontSize: 12, color: "var(--ink-soft)" } },
-                        owned ? "보유 중" : `🪙 ${item.price} 코인`
-                      ),
-                      h(
-                        "button",
-                        {
-                          className: "pixel-btn " + (equippedHere ? "active" : !owned ? "primary" : ""),
-                          disabled: !owned && currentUser.coins < item.price,
-                          onClick: () => handleWardrobeAction(item)
-                        },
-                        equippedHere ? "착용 중" : owned ? "입기" : currentUser.coins < item.price ? "코인 부족" : "구매"
-                      )
-                    );
-                  })
-              )
-            ),
-
-          tab === "mypage" &&
-            h(
-              "div",
-              { className: "tab-page" },
-              h(
-                "div",
-                { className: "profile-card pixel-box" },
-                h(PixelAvatar, { equipped: state.equipped, colors: state.itemColors, size: 68 }),
-                h(
-                  "div",
-                  { style: { flex: 1 } },
-                  h(
-                    "div",
-                    { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" } },
-                    h("strong", { style: { fontSize: 16 } }, currentUser.name || "기본정보 입력 필요"),
-                    h("span", { className: "badge done" }, currentUser.role)
-                  ),
-                  h(
-                    "div",
-                    { style: { fontSize: 13, marginTop: 3 } },
-                    `세례명: ${currentUser.baptismalName || "-"} · 축일: ${currentUser.feastDay || "-"}`
-                  ),
-                  h(
-                    "div",
-                    { style: { fontSize: 11.5, color: "var(--brick-dark)", fontWeight: 700, marginTop: 2 } },
-                    "소속: 하양성당 주일학교"
-                  )
-                )
-              ),
-
-              h(
-                "div",
-                { className: "pixel-box", style: { padding: 12 } },
-                h("div", { className: "section-title" }, "기본 개인정보 수정"),
-                h(
-                  "div",
-                  { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
-                  h(
-                    "div",
-                    { className: "form-field" },
-                    h("label", null, "이름"),
-                    h("input", {
-                      placeholder: "이름 입력",
-                      value: currentUser.name,
-                      onChange: (e) => updateCurrentUserField("name", e.target.value)
-                    })
-                  ),
-                  h(
-                    "div",
-                    { className: "form-field" },
-                    h("label", null, "세례명"),
-                    h("input", {
-                      placeholder: "예: 요한",
-                      value: currentUser.baptismalName,
-                      onChange: (e) => updateCurrentUserField("baptismalName", e.target.value)
-                    })
-                  ),
-                  h(
-                    "div",
-                    { className: "form-field" },
-                    h("label", null, "축일"),
-                    h("input", {
-                      placeholder: "예: 12월 27일",
-                      value: currentUser.feastDay,
-                      onChange: (e) => updateCurrentUserField("feastDay", e.target.value)
-                    })
-                  ),
-                  h(
-                    "div",
-                    { className: "form-field" },
-                    h("label", null, "신분"),
-                    h(
-                      "select",
-                      {
-                        value: currentUser.role,
-                        onChange: (e) => updateCurrentUserField("role", e.target.value)
-                      },
-                      h("option", { value: "학생" }, "학생"),
-                      h("option", { value: "교사" }, "교사")
-                    )
-                  )
-                )
-              ),
-
-              h(
-                "div",
-                { className: "pixel-box", style: { padding: 12 } },
-                h("div", { className: "section-title" }, "성사 현황 (터치하여 변경)"),
-                h(
-                  "div",
-                  { className: "sacrament-grid" },
-                  SACRAMENT_LABELS.map(({ key, label }) => {
-                    const received = !!(currentUser.sacraments && currentUser.sacraments[key]);
-                    return h(
-                      "button",
-                      {
-                        key,
-                        className: "sacrament-btn pixel-btn",
-                        onClick: () => toggleSacrament(key)
-                      },
-                      h("span", { style: { fontSize: 12 } }, label),
-                      h("span", { className: "badge " + (received ? "done" : "todo") }, received ? "받음" : "예정")
-                    );
+                    style: {
+                      display: "inline-block",
+                      width: 26,
+                      height: 26,
+                      borderRadius: "50%",
+                      background: hex,
+                      marginRight: 8,
+                      border: myProfile.outfitColor === hex ? "3px solid var(--gold)" : "1.5px solid var(--border)",
+                      cursor: "pointer"
+                    }
                   })
                 )
               ),
-
-              h(
-                "div",
-                { className: "pixel-box", style: { padding: 12 } },
-                h("div", { className: "section-title" }, "나만의 성경 말씀"),
-                h(
-                  "form",
-                  { onSubmit: addVerse },
-                  h(
-                    "div",
-                    { className: "form-field" },
-                    h("label", null, "성경 장/절"),
-                    h("input", {
-                      placeholder: "예: 요한 3,16",
-                      value: verseRef,
-                      onChange: (e) => setVerseRef(e.target.value)
-                    })
-                  ),
-                  h(
-                    "div",
-                    { className: "form-field" },
-                    h("label", null, "말씀 내용"),
-                    h("textarea", {
-                      rows: 2,
-                      placeholder: "마음에 새긴 말씀을 적어보세요.",
-                      value: verseText,
-                      onChange: (e) => setVerseText(e.target.value)
-                    })
-                  ),
-                  h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%" } }, "말씀 추가")
-                ),
-                h(
+              appState.wardrobeItems.map((item) => {
+                const owned = (myProfile.ownedItems || []).includes(item.id);
+                const equipped = myProfile.equippedOutfit === item.id || myProfile.equippedAcc === item.id;
+                return React.createElement(
                   "div",
-                  { style: { display: "flex", flexDirection: "column", gap: 8, marginTop: 10 } },
-                  state.verses.map((v) =>
-                    h(
-                      "div",
-                      { key: v.id, className: "verse-item pixel-box" },
-                      h(
-                        "div",
-                        null,
-                        h("div", { style: { fontSize: 12, fontWeight: 800, color: "var(--brick-dark)" } }, v.ref),
-                        h("div", { style: { fontSize: 13, marginTop: 2 } }, v.text)
-                      ),
-                      h("button", { className: "pixel-btn", onClick: () => deleteVerse(v.id) }, "삭제")
-                    )
-                  )
-                )
-              ),
-
-              adminUnlocked &&
-                h(
-                  "div",
-                  { className: "pixel-box", style: { padding: 12, borderColor: "#8c472b" } },
-                  h(
-                    "div",
-                    { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 } },
-                    h("div", { className: "section-title", style: { margin: 0 } }, "교사·신부님 관리자 스튜디오"),
-                    h("button", { type: "button", className: "pixel-btn", onClick: () => setAdminUnlocked(false) }, "잠그기")
-                  ),
-
-                  h(
-                    "div",
-                    { className: "pixel-box", style: { padding: 10, background: "#f7eed9", marginBottom: 10 } },
-                    h("div", { className: "section-title" }, "성전 배경화면 사진 설정"),
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "사진 파일 선택"),
-                      h("input", {
-                        type: "file",
-                        accept: "image/*",
-                        onChange: handlePhotoFileChange
-                      })
-                    ),
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "또는 이미지 주소(URL)"),
-                      h("input", {
-                        placeholder: "https://... 사진 링크",
-                        value: bgUrlInput,
-                        onChange: (e) => setBgUrlInput(e.target.value)
-                      })
-                    ),
-                    h(
-                      "div",
-                      { style: { display: "flex", gap: 6 } },
-                      h("button", { type: "button", className: "pixel-btn primary", style: { flex: 1 }, onClick: applyPhotoUrl }, "사진 적용"),
-                      h("button", { type: "button", className: "pixel-btn", onClick: clearPhotoBackground }, "기본 성전 배경")
-                    )
-                  ),
-
-                  h(
-                    "div",
-                    { className: "pixel-box", style: { padding: 10, background: "#f7eed9", marginBottom: 10 } },
-                    h("div", { className: "section-title" }, "학생 출석 · 전례 미션 승인"),
-                    state.students.length === 0
-                      ? h("p", { style: { fontSize: 12, color: "var(--ink-soft)" } }, "아직 접속한 학생이 없습니다.")
-                      : h(
-                          React.Fragment,
-                          null,
-                          h(
-                            "div",
-                            { className: "form-field" },
-                            h("label", null, "대상 선택"),
-                            h(
-                              "select",
-                              {
-                                value: managedStudent.id,
-                                onChange: (e) => setSelectedStudentId(e.target.value)
-                              },
-                              state.students.map((st) =>
-                                h(
-                                  "option",
-                                  { key: st.id, value: st.id },
-                                  `${st.name || "이름 미입력"} (${st.baptismalName || "-"}) - ✝${st.graceCount} / 🪙${st.coins}`
-                                )
-                              )
-                            )
-                          ),
-                          h(
-                            "div",
-                            { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 } },
-                            h("span", { style: { fontSize: 12.5, fontWeight: 800 } }, "주일학교 출석 상태"),
-                            h(
-                              "button",
-                              {
-                                type: "button",
-                                className: "pixel-btn " + (managedStudent.attended ? "primary" : ""),
-                                onClick: () => adminToggleStudentAttendance(managedStudent.id)
-                              },
-                              managedStudent.attended ? "출석 완료 (미출석으로 변경)" : "미출석 (출석으로 체크)"
-                            )
-                          ),
-                          h(
-                            "div",
-                            { style: { display: "flex", flexDirection: "column", gap: 6 } },
-                            state.missions.map((m) => {
-                              const approved = (managedStudent.completedMissions || []).includes(m.id);
-                              return h(
-                                "div",
-                                {
-                                  key: m.id,
-                                  style: {
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    alignItems: "center",
-                                    background: "#fff9ec",
-                                    border: "1.5px solid var(--border-px)",
-                                    borderRadius: 6,
-                                    padding: "6px 8px"
-                                  }
-                                },
-                                h(
-                                  "div",
-                                  null,
-                                  h("div", { style: { fontSize: 12.5, fontWeight: 800 } }, m.title),
-                                  h("div", { style: { fontSize: 11, color: "var(--ink-soft)" } }, `은총표 +${m.grace} · 코인 +${m.coins}`)
-                                ),
-                                h(
-                                  "button",
-                                  {
-                                    type: "button",
-                                    className: "pixel-btn " + (approved ? "active" : "primary"),
-                                    onClick: () => adminToggleStudentMission(managedStudent.id, m)
-                                  },
-                                  approved ? "지급 취소" : "승인·지급"
-                                )
-                              );
-                            })
-                          )
-                        )
-                  ),
-
-                  h(
-                    "div",
-                    { className: "pixel-box", style: { padding: 10, background: "#f7eed9", marginBottom: 10 } },
-                    h("div", { className: "section-title" }, "주일별 매일미사 전례 설정"),
-                    h(
-                      "div",
-                      { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 } },
-                      h(
-                        "span",
-                        { style: { fontSize: 12, fontWeight: 800 } },
-                        liturgy.autoLiturgy ? "상태: 매주 주일 자동 변동" : "상태: 관리자 수동 지정"
-                      ),
-                      h(
-                        "button",
-                        { type: "button", className: "pixel-btn primary", onClick: restoreAutoSundayLiturgy },
-                        "오늘 주일로 자동 맞추기"
-                      )
-                    ),
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "주일 전례 선택"),
-                      h(
-                        "select",
-                        {
-                          value: liturgy.selectedSundayDate,
-                          onChange: (e) => handleSelectSundayPreset(e.target.value)
-                        },
-                        WEEKLY_LITURGY_DB.map((item) =>
-                          h("option", { key: item.sundayDate, value: item.sundayDate }, `${item.dateLabel} - ${item.season}`)
-                        )
-                      )
-                    ),
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "제대 안내판 전례 시기"),
-                      h("input", {
-                        value: liturgy.season,
-                        onChange: (e) =>
-                          setState((p) => ({
-                            ...p,
-                            adminConfig: { ...p.adminConfig, autoLiturgy: false, season: e.target.value }
-                          }))
-                      })
-                    ),
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "매일미사 복음"),
-                      h("textarea", {
-                        rows: 2,
-                        value: liturgy.gospel,
-                        onChange: (e) =>
-                          setState((p) => ({
-                            ...p,
-                            adminConfig: { ...p.adminConfig, autoLiturgy: false, gospel: e.target.value }
-                          }))
-                      })
-                    ),
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "추천 성가 (줄바꿈 구분)"),
-                      h("textarea", {
-                        rows: 3,
-                        value: songsText,
-                        onChange: (e) => setSongsText(e.target.value)
-                      }),
-                      h("button", { type: "button", className: "pixel-btn", onClick: saveSongsConfig }, "성가 저장")
-                    )
-                  ),
-
-                  h("div", { className: "section-title" }, "은총표 미션 항목 추가/삭제"),
-                  h(
-                    "form",
-                    { onSubmit: addCustomMission },
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "새 미션 이름"),
-                      h("input", {
-                        placeholder: "예: 묵주기도 1단 바치기",
-                        value: newMissionTitle,
-                        onChange: (e) => setNewMissionTitle(e.target.value)
-                      })
-                    ),
-                    h(
-                      "div",
-                      { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
-                      h(
-                        "div",
-                        { className: "form-field" },
-                        h("label", null, "은총표"),
-                        h("input", {
-                          type: "number",
-                          value: newMissionGrace,
-                          onChange: (e) => setNewMissionGrace(e.target.value)
-                        })
-                      ),
-                      h(
-                        "div",
-                        { className: "form-field" },
-                        h("label", null, "코인"),
-                        h("input", {
-                          type: "number",
-                          value: newMissionCoins,
-                          onChange: (e) => setNewMissionCoins(e.target.value)
-                        })
-                      )
-                    ),
-                    h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%", marginBottom: 8 } }, "미션 항목 추가")
-                  ),
-                  state.missions.map((m) =>
-                    h(
-                      "div",
-                      { key: m.id, style: { display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginBottom: 4 } },
-                      h("span", null, `${m.title} (✝${m.grace} / 🪙${m.coins})`),
-                      h("button", { type: "button", className: "pixel-btn", onClick: () => deleteMission(m.id) }, "삭제")
-                    )
-                  ),
-
-                  h("div", { className: "section-title", style: { marginTop: 8 } }, "옷장 아이템 추가"),
-                  h(
-                    "form",
-                    { onSubmit: addCustomWardrobeItem },
-                    h(
-                      "div",
-                      { className: "form-field" },
-                      h("label", null, "아이템 이름"),
-                      h("input", {
-                        placeholder: "예: 성탄 후드",
-                        value: newItemName,
-                        onChange: (e) => setNewItemName(e.target.value)
-                      })
-                    ),
-                    h(
-                      "div",
-                      { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 } },
-                      h(
-                        "div",
-                        { className: "form-field" },
-                        h("label", null, "부위"),
-                        h(
-                          "select",
-                          { value: newItemSlot, onChange: (e) => setNewItemSlot(e.target.value) },
-                          h("option", { value: "hair" }, "헤어"),
-                          h("option", { value: "top" }, "상의"),
-                          h("option", { value: "bottom" }, "하의"),
-                          h("option", { value: "prop" }, "소품")
-                        )
-                      ),
-                      h(
-                        "div",
-                        { className: "form-field" },
-                        h("label", null, "스타일"),
-                        h(
-                          "select",
-                          { value: newItemStyle, onChange: (e) => setNewItemStyle(e.target.value) },
-                          h("option", { value: "cap" }, "모자"),
-                          h("option", { value: "short" }, "단발"),
-                          h("option", { value: "alb" }, "전례복"),
-                          h("option", { value: "hoodie" }, "후드"),
-                          h("option", { value: "pants" }, "긴바지"),
-                          h("option", { value: "rosary" }, "묵주"),
-                          h("option", { value: "bible" }, "성경")
-                        )
-                      ),
-                      h(
-                        "div",
-                        { className: "form-field" },
-                        h("label", null, "코인"),
-                        h("input", {
-                          type: "number",
-                          value: newItemPrice,
-                          onChange: (e) => setNewItemPrice(e.target.value)
-                        })
-                      )
-                    ),
-                    h("button", { type: "submit", className: "pixel-btn primary", style: { width: "100%", marginBottom: 8 } }, "아이템 추가")
-                  ),
-
-                  h(
-                    "button",
-                    { type: "button", className: "pixel-btn", style: { width: "100%" }, onClick: resetAllToDefault },
-                    "전체 기본값 초기화"
-                  )
-                ),
-
-              h(
-                "button",
-                { className: "pixel-btn", onClick: () => setShowLoading(true) },
-                "로딩 화면 다시 보기"
-              ),
-
-              h(
-                "div",
-                { className: "secret-footer", onClick: handleSecretFooterTap },
-                adminUnlocked
-                  ? "천주교 대구대교구 하양성당 주일학교 · 관리자 모드 활성"
-                  : "천주교 대구대교구 하양성당 주일학교 · v1.0"
-              )
-            )
-        ),
-
-        h(
-          "nav",
-          { className: "bottom-dock" },
-          h(
-            "div",
-            { className: "bottom-nav-frame" },
-            [
-              ["sanctuary", "⛪", "성전"],
-              ["missions", "📋", "미션·출석"],
-              ["wardrobe", "🧥", "옷장"],
-              ["mypage", "👤", "마이페이지"]
-            ].map(([key, icon, label]) =>
-              h(
-                "button",
-                {
-                  key,
-                  className: "nav-btn " + (tab === key ? "active" : ""),
-                  onClick: () => setTab(key)
-                },
-                h("span", { style: { fontSize: 17 } }, icon),
-                h("span", null, label)
-              )
-            )
-          )
-        ),
-
-        showOnboarding &&
-          h(
-            "div",
-            { className: "modal-backdrop" },
-            h(
-              "div",
-              { className: "modal-card pixel-box", onClick: (e) => e.stopPropagation() },
-              h(
-                "div",
-                { className: "modal-header" },
-                h("h3", null, "기본 개인정보 입력"),
-                h(
-                  "button",
-                  { className: "pixel-btn", onClick: () => setShowOnboarding(false) },
-                  "나중에"
-                )
-              ),
-              h(
-                "p",
-                { style: { fontSize: 12.5, color: "var(--ink-soft)", marginTop: 0 } },
-                "하양성당 주일학교 성전에 입장하기 전에 기본 정보를 먼저 입력해 주세요."
-              ),
-              h(
-                "form",
-                { onSubmit: saveInitialProfile },
-                h(
-                  "div",
-                  { className: "form-field" },
-                  h("label", null, "이름 *"),
-                  h("input", {
-                    placeholder: "예: 권우현",
-                    value: draftName,
-                    onChange: (e) => setDraftName(e.target.value),
-                    autoFocus: true
-                  })
-                ),
-                h(
-                  "div",
-                  { className: "form-field" },
-                  h("label", null, "세례명"),
-                  h("input", {
-                    placeholder: "예: 요한",
-                    value: draftBaptismal,
-                    onChange: (e) => setDraftBaptismal(e.target.value)
-                  })
-                ),
-                h(
-                  "div",
-                  { className: "form-field" },
-                  h("label", null, "축일"),
-                  h("input", {
-                    placeholder: "예: 12월 27일",
-                    value: draftFeast,
-                    onChange: (e) => setDraftFeast(e.target.value)
-                  })
-                ),
-                h(
-                  "div",
-                  { className: "form-field" },
-                  h("label", null, "신분"),
-                  h(
-                    "select",
-                    { value: draftRole, onChange: (e) => setDraftRole(e.target.value) },
-                    h("option", { value: "학생" }, "학생"),
-                    h("option", { value: "교사" }, "교사")
-                  )
-                ),
-                h(
-                  "button",
-                  { type: "submit", className: "pixel-btn primary", style: { width: "100%" } },
-                  "저장하고 성전 입장"
-                )
-              )
-            )
-          ),
-
-        showPinPrompt &&
-          h(
-            "div",
-            {
-              className: "modal-backdrop",
-              onClick: () => {
-                setShowPinPrompt(false);
-                setPinInput("");
-              }
-            },
-            h(
-              "div",
-              { className: "modal-card pixel-box", onClick: (e) => e.stopPropagation() },
-              h(
-                "div",
-                { className: "modal-header" },
-                h("h3", null, "교사 · 신부님 인증"),
-                h(
-                  "button",
                   {
-                    className: "pixel-btn",
-                    onClick: () => {
-                      setShowPinPrompt(false);
-                      setPinInput("");
+                    key: item.id,
+                    style: {
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "8px 0",
+                      borderBottom: "1px solid var(--border)"
                     }
                   },
-                  "닫기"
-                )
-              ),
-              h(
-                "form",
-                { onSubmit: handleAdminUnlock, style: { display: "flex", gap: 6 } },
-                h("input", {
-                  type: "password",
-                  inputMode: "numeric",
-                  placeholder: "관리자 비밀번호 입력",
-                  value: pinInput,
-                  onChange: (e) => setPinInput(e.target.value),
-                  autoFocus: true,
-                  style: { flex: 1, border: "2px solid var(--border-px)", borderRadius: 6, padding: "8px 10px" }
-                }),
-                h("button", { type: "submit", className: "pixel-btn primary" }, "확인")
-              )
-            )
-          ),
-
-        modal &&
-          h(
-            "div",
-            { className: "modal-backdrop", onClick: () => setModal(null) },
-            h(
-              "div",
-              { className: "modal-card pixel-box", onClick: (e) => e.stopPropagation() },
-              modal.type === "liturgy" &&
-                h(
-                  React.Fragment,
-                  null,
-                  h(
+                  React.createElement(
                     "div",
-                    { className: "modal-header" },
-                    h("h3", null, `${liturgy.season} 매일미사`),
-                    h("button", { className: "pixel-btn", onClick: () => setModal(null) }, "닫기")
+                    null,
+                    React.createElement("div", { style: { fontSize: 13, fontWeight: 700 } }, item.name),
+                    React.createElement("div", { style: { fontSize: 11, color: "var(--ink-muted)" } }, owned ? "보유 중" : `가격: ${item.price} 코인`)
                   ),
-                  h("p", { style: { fontSize: 12, color: "var(--ink-soft)", marginTop: 0 } }, `${liturgy.dateLabel} · ${liturgy.note}`),
-                  h("p", { style: { fontSize: 13 } }, h("strong", null, "제1독서: "), liturgy.firstReading),
-                  h("p", { style: { fontSize: 13 } }, h("strong", null, "복음: "), liturgy.gospel),
-                  h(
+                  React.createElement(
+                    "button",
+                    {
+                      className: `btn btn-sm ${equipped ? "btn-primary" : "btn-gold"}`,
+                      onClick: () => handleWardrobeAction(item)
+                    },
+                    equipped ? "착용 중" : owned ? "착용" : "구매"
+                  )
+                );
+              })
+            ),
+          tab === "mypage" &&
+            React.createElement(
+              React.Fragment,
+              null,
+              React.createElement(
+                "form",
+                { className: "card", onSubmit: saveProfile },
+                React.createElement("div", { className: "card-title" }, "기본 개인정보 입력"),
+                React.createElement("input", {
+                  className: "input",
+                  placeholder: "이름 (필수)",
+                  value: myProfile.name,
+                  onChange: (e) => setMyProfile({ ...myProfile, name: e.target.value })
+                }),
+                React.createElement("input", {
+                  className: "input",
+                  placeholder: "세례명 (예: 요셉, 마리아)",
+                  value: myProfile.baptismalName,
+                  onChange: (e) => setMyProfile({ ...myProfile, baptismalName: e.target.value })
+                }),
+                React.createElement("input", {
+                  className: "input",
+                  placeholder: "축일 (예: 3월 19일)",
+                  value: myProfile.feastDay,
+                  onChange: (e) => setMyProfile({ ...myProfile, feastDay: e.target.value })
+                }),
+                React.createElement(
+                  "div",
+                  { className: "grid-2" },
+                  React.createElement(
+                    "select",
+                    {
+                      className: "select",
+                      value: myProfile.role,
+                      onChange: (e) => setMyProfile({ ...myProfile, role: e.target.value })
+                    },
+                    React.createElement("option", { value: "학생" }, "학생"),
+                    React.createElement("option", { value: "교사" }, "교사")
+                  ),
+                  React.createElement(
+                    "select",
+                    {
+                      className: "select",
+                      value: myProfile.sacrament,
+                      onChange: (e) => setMyProfile({ ...myProfile, sacrament: e.target.value })
+                    },
+                    React.createElement("option", { value: "세례 전(예비신자)" }, "세례 전(예비신자)"),
+                    React.createElement("option", { value: "유아세례" }, "유아세례"),
+                    React.createElement("option", { value: "첫영성체 완료" }, "첫영성체 완료"),
+                    React.createElement("option", { value: "견진성사 완료" }, "견진성사 완료")
+                  )
+                ),
+                React.createElement("button", { type: "submit", className: "btn btn-primary", style: { width: "100%" } }, "저장하고 성전 입장")
+              ),
+              React.createElement(
+                "div",
+                {
+                  onClick: handleFooterTap,
+                  style: { textAlign: "center", fontSize: 11, color: "var(--ink-muted)", padding: "8px 0", cursor: "pointer" }
+                },
+                "천주교 대구대교구 하양성당 주일학교 · v1.0"
+              )
+            ),
+          tab === "admin" &&
+            React.createElement(
+              "div",
+              { className: "card" },
+              React.createElement("div", { className: "card-title" }, "관리자 스튜디오"),
+              !adminUnlocked
+                ? React.createElement(
                     "div",
-                    { style: { fontSize: 13 } },
-                    h("strong", null, "추천 성가"),
-                    h(
-                      "ul",
-                      { style: { paddingLeft: 18, marginTop: 6 } },
-                      liturgy.songs.map((s) => h("li", { key: s, style: { marginBottom: 4 } }, s))
+                    null,
+                    React.createElement("input", {
+                      className: "input",
+                      type: "password",
+                      placeholder: "관리자 PIN 입력 (1928)",
+                      value: pinInput,
+                      onChange: (e) => setPinInput(e.target.value)
+                    }),
+                    React.createElement(
+                      "button",
+                      {
+                        className: "btn btn-primary",
+                        onClick: () => {
+                          if (pinInput === ADMIN_PIN) {
+                            setAdminUnlocked(true);
+                            showToast("관리자 인증이 완료되었습니다.");
+                          } else {
+                            showToast("PIN 번호가 일치하지 않습니다.");
+                          }
+                        }
+                      },
+                      "잠금 해제"
                     )
                   )
-                ),
-
-              modal.type === "notice" &&
-                h(
-                  React.Fragment,
-                  null,
-                  h(
+                : React.createElement(
                     "div",
-                    { className: "modal-header" },
-                    h("h3", null, liturgy.noticeTitle || "하양성당 주일학교 안내"),
-                    h("button", { className: "pixel-btn", onClick: () => setModal(null) }, "닫기")
-                  ),
-                  h("p", { style: { fontSize: 13.5, lineHeight: 1.6 } }, liturgy.noticeBody)
-                ),
-
-              modal.type === "friends" &&
-                h(
-                  React.Fragment,
-                  null,
-                  h(
-                    "div",
-                    { className: "modal-header" },
-                    h("h3", null, "성전에서 만난 하양성당 친구들"),
-                    h("button", { className: "pixel-btn", onClick: () => setModal(null) }, "닫기")
-                  ),
-                  otherFriends.length === 0
-                    ? h(
-                        "p",
-                        { style: { fontSize: 13, color: "var(--ink-soft)" } },
-                        "아직 성전에 들어온 다른 친구가 없습니다."
-                      )
-                    : otherFriends.map((f) =>
-                        h(
-                          "div",
-                          {
-                            key: f.id,
-                            className: "friend-row pixel-box",
-                            style: { marginBottom: 8, cursor: "pointer" },
-                            onClick: () => setModal({ type: "friendDetail", data: f })
-                          },
-                          h(
-                            "div",
-                            null,
-                            h("strong", null, `${f.name} (${f.baptismalName || "-"})`),
-                            h("div", { style: { fontSize: 12, color: "var(--ink-soft)" } }, `${f.role} · 축일 ${f.feastDay || "-"}`)
-                          ),
-                          h("span", { className: "badge " + (f.online ? "done" : "todo") }, f.online ? "접속 중" : "오프라인")
-                        )
-                      )
-                ),
-
-              modal.type === "friendDetail" &&
-                h(
-                  React.Fragment,
-                  null,
-                  h(
-                    "div",
-                    { className: "modal-header" },
-                    h("h3", null, `${modal.data.name} ${modal.data.baptismalName || ""}`),
-                    h("button", { className: "pixel-btn", onClick: () => setModal(null) }, "닫기")
-                  ),
-                  h("p", { style: { fontSize: 13, margin: "4px 0" } }, "소속: 하양성당 주일학교 · ", modal.data.role),
-                  h("p", { style: { fontSize: 13, margin: "4px 0" } }, "축일: ", modal.data.feastDay || "-"),
-                  h(
-                    "div",
-                    { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 } },
-                    SACRAMENT_LABELS.map(({ key, label }) => {
-                      const done = !!(modal.data.sacraments && modal.data.sacraments[key]);
-                      return h(
-                        "span",
-                        {
-                          key,
-                          className: "badge " + (done ? "done" : "todo")
-                        },
-                        `${label}: ${done ? "수령" : "미수령"}`
-                      );
-                    })
+                    null,
+                    React.createElement("input", {
+                      className: "input",
+                      placeholder: "이번 주 전례 주제",
+                      value: appState.adminConfig.liturgyTitle,
+                      onChange: (e) => setAppState({ ...appState, adminConfig: { ...appState.adminConfig, liturgyTitle: e.target.value } })
+                    }),
+                    React.createElement("input", {
+                      className: "input",
+                      placeholder: "이번 주 성가",
+                      value: appState.adminConfig.hymnTitle,
+                      onChange: (e) => setAppState({ ...appState, adminConfig: { ...appState.adminConfig, hymnTitle: e.target.value } })
+                    }),
+                    React.createElement(
+                      "button",
+                      {
+                        className: "btn btn-gold",
+                        style: { width: "100%", marginBottom: 14 },
+                        onClick: async () => {
+                          await syncNow(appState);
+                          showToast("전례 정보가 저장되었습니다.");
+                        }
+                      },
+                      "전례 정보 저장"
+                    ),
+                    React.createElement(
+                      "form",
+                      { onSubmit: addMissionByAdmin },
+                      React.createElement("input", {
+                        className: "input",
+                        placeholder: "새 미션 제목",
+                        value: newMissionTitle,
+                        onChange: (e) => setNewMissionTitle(e.target.value)
+                      }),
+                      React.createElement(
+                        "div",
+                        { className: "grid-2" },
+                        React.createElement("input", {
+                          className: "input",
+                          type: "number",
+                          placeholder: "은총표 보상",
+                          value: newMissionGrace,
+                          onChange: (e) => setNewMissionGrace(e.target.value)
+                        }),
+                        React.createElement("input", {
+                          className: "input",
+                          type: "number",
+                          placeholder: "코인 보상",
+                          value: newMissionCoin,
+                          onChange: (e) => setNewMissionCoin(e.target.value)
+                        })
+                      ),
+                      React.createElement("button", { type: "submit", className: "btn btn-primary", style: { width: "100%" } }, "미션 추가")
+                    )
                   )
-                )
+            )
+        ),
+        React.createElement(
+          "nav",
+          { className: "bottom-nav" },
+          [
+            ["sanctuary", "⛪", "성전"],
+            ["missions", "✝️", "출석·미션"],
+            ["wardrobe", "👕", "옷장"],
+            ["mypage", "🙋", "마이페이지"]
+          ].map(([key, icon, label]) =>
+            React.createElement(
+              "button",
+              {
+                key,
+                className: `nav-btn ${tab === key ? "active" : ""}`,
+                onClick: () => setTab(key)
+              },
+              React.createElement("span", { style: { fontSize: 16 } }, icon),
+              React.createElement("span", null, label)
             )
           )
+        )
       );
     }
 
-    createRoot(document.getElementById("root")).render(h(App));
+    createRoot(document.getElementById("root")).render(React.createElement(App));
   </script>
 </body>
 </html>
